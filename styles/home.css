@@ -1,0 +1,20 @@
+/* home.css - Only for index.html */
+
+/* UNIQUE: Hero background */
+.hero-section {
+    background-image: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), 
+                      url('https://images.unsplash.com/photo-1504307651254-35680f356dfd?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}
+
+/* UNIQUE: Card hover effect variant */
+.shadow-card-hover {
+    transition: all 0.3s ease;
+}
+
+.shadow-card-hover:hover {
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12);
+    transform: translateY(-5px);
+}

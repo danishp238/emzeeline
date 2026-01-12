@@ -1,0 +1,1066 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leadership & Management Team | Emzeeline Contractors</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.4/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.4/ScrollTrigger.min.js"></script>
+    <link rel="stylesheet" href="styles/base.css">
+    <link rel="stylesheet" href="styles/team.css">
+
+    <style>
+        :root {
+            --primary-blue: #0E4A8B;
+            --primary-light: #1A5CA3;
+            --accent-orange: #FFA41B;
+            --dark-gray: #1a1a1a;
+            --light-gray: #f8fafc;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--dark-gray);
+            background-color: var(--light-gray);
+            overflow-x: hidden;
+        }
+        
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(to bottom, var(--primary-blue), var(--accent-orange));
+            border-radius: 5px;
+        }
+        
+        /* Custom classes */
+        .section-spacing {
+            padding: 6rem 0;
+        }
+        
+        @media (max-width: 768px) {
+            .section-spacing {
+                padding: 4rem 0;
+            }
+        }
+        
+        .gradient-text {
+            background: linear-gradient(90deg, var(--primary-blue), var(--accent-orange));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            font-weight: 800;
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, var(--primary-blue), var(--primary-light));
+        }
+        
+        .gradient-border {
+            border: 3px solid transparent;
+            background: linear-gradient(white, white) padding-box,
+                        linear-gradient(90deg, var(--primary-blue), var(--accent-orange)) border-box;
+        }
+        
+        /* Leadership cards - custom design */
+        .leader-card {
+            position: relative;
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(14, 74, 139, 0.08);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            height: 100%;
+        }
+        
+        .leader-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 25px 50px rgba(14, 74, 139, 0.15);
+        }
+        
+        .leader-image-container {
+            position: relative;
+            height: 280px;
+            overflow: hidden;
+        }
+        
+        .leader-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+        
+        .leader-card:hover .leader-image {
+            transform: scale(1.05);
+        }
+        
+        .leader-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 40%;
+            background: linear-gradient(to top, rgba(14, 74, 139, 0.9), transparent);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+        
+        .leader-card:hover .leader-overlay {
+            opacity: 1;
+        }
+        
+        .leader-badge {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: var(--accent-orange);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            box-shadow: 0 4px 10px rgba(255, 164, 27, 0.3);
+        }
+        
+        .leader-info {
+            padding: 1.5rem;
+        }
+        
+        .leader-name {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-blue);
+            margin-bottom: 0.5rem;
+            line-height: 1.2;
+        }
+        
+        .leader-title {
+            color: var(--accent-orange);
+            font-weight: 600;
+            font-size: 1rem;
+            margin-bottom: 0.75rem;
+        }
+        
+        .leader-bio {
+            color: #666;
+            font-size: 0.95rem;
+            line-height: 1.5;
+            margin-bottom: 1rem;
+        }
+        
+        .leader-stats {
+            display: flex;
+            justify-content: space-between;
+            border-top: 1px solid #eee;
+            padding-top: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .stat-item {
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--primary-blue);
+        }
+        
+        .stat-label {
+            font-size: 0.75rem;
+            color: #888;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        /* Interactive team filter */
+        .team-filter {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 3rem;
+        }
+        
+        .filter-btn {
+            padding: 10px 25px;
+            background: white;
+            border: 2px solid #e5e7eb;
+            border-radius: 30px;
+            font-weight: 600;
+            color: #666;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .filter-btn:hover, .filter-btn.active {
+            background: linear-gradient(90deg, var(--primary-blue), var(--primary-light));
+            color: white;
+            border-color: transparent;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(14, 74, 139, 0.2);
+        }
+        
+        /* Leadership hierarchy visualization */
+        .org-chart {
+            position: relative;
+            padding: 2rem;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+        }
+        
+        .org-node {
+            position: relative;
+            padding: 1.5rem;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+            border: 2px solid #e5e7eb;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .org-node:hover {
+            border-color: var(--primary-blue);
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(14, 74, 139, 0.1);
+        }
+        
+        .org-node.ceo {
+            border-color: var(--accent-orange);
+            background: linear-gradient(135deg, #fff9f0, white);
+        }
+        
+        .org-line {
+            position: absolute;
+            background: linear-gradient(to right, var(--primary-blue), var(--accent-orange));
+            z-index: 1;
+        }
+        
+        /* Floating elements */
+        .floating-element {
+            position: absolute;
+            z-index: -1;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-blue), var(--primary-light));
+            opacity: 0.1;
+            animation: float 8s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(180deg); }
+        }
+        
+        /* Custom animated underline */
+        .underline-animation {
+            position: relative;
+            display: inline-block;
+        }
+        
+        .underline-animation::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary-blue), var(--accent-orange));
+            transition: width 0.4s ease;
+        }
+        
+        .underline-animation:hover::after {
+            width: 100%;
+        }
+        
+        /* Leadership quote */
+        .leadership-quote {
+            position: relative;
+            padding: 3rem;
+            background: linear-gradient(135deg, var(--primary-blue), var(--primary-light));
+            border-radius: 20px;
+            color: white;
+            overflow: hidden;
+        }
+        
+        .quote-mark {
+            position: absolute;
+            font-size: 8rem;
+            color: rgba(255, 255, 255, 0.1);
+            font-family: serif;
+            top: -20px;
+            left: 20px;
+        }
+        
+        /* Stats counter */
+        .counter {
+            font-variant-numeric: tabular-nums;
+        }
+        
+        /* Mobile optimizations */
+        @media (max-width: 768px) {
+            .leader-image-container {
+                height: 220px;
+            }
+            
+            .leader-name {
+                font-size: 1.3rem;
+            }
+            
+            .team-filter {
+                gap: 8px;
+            }
+            
+            .filter-btn {
+                padding: 8px 20px;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+     <header id="header"></header>
+    
+    <!-- Hero Section -->
+    <section class="relative min-h-screen flex items-center pt-24 overflow-hidden">
+        <!-- Background elements -->
+        <div class="floating-element w-96 h-96 -top-48 -left-48"></div>
+        <div class="floating-element w-80 h-80 -bottom-40 -right-40" style="animation-delay: 2s; background: linear-gradient(135deg, #FFA41B, #FF8C00);"></div>
+        
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="max-w-6xl mx-auto">
+                <div class="grid lg:grid-cols-2 gap-12 items-center">
+                    <div>
+                        <h1 class="text-5xl md:text-7xl font-bold mb-6 leading-tight">
+                            <span class="block">Leadership &</span>
+                            <span class="gradient-text">Management Team</span>
+                        </h1>
+                        <p class="text-xl text-gray-600 mb-10 max-w-2xl">
+                            Meet the visionary leaders and expert managers who drive Emzeeline Contractors' success. Our team combines decades of construction expertise with innovative thinking to deliver exceptional results.
+                        </p>
+                        <div class="flex flex-wrap gap-4">
+                            <a href="#team" class="bg-gradient-to-r from-blue-900 to-blue-700 text-white px-8 py-3 rounded-full font-bold text-lg hover:shadow-xl transition-all transform hover:-translate-y-1">
+                                Meet Our Team <i class="fas fa-arrow-down ml-2"></i>
+                            </a>
+                            <a href="#structure" class="bg-white border-2 border-blue-900 text-blue-900 px-8 py-3 rounded-full font-bold text-lg hover:bg-blue-50 transition">
+                                <i class="fas fa-sitemap mr-2"></i> View Structure
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <div class="relative">
+                        <div class="relative rounded-3xl overflow-hidden shadow-2xl">
+                            <div class="aspect-[4/3] bg-gradient-to-br from-blue-900 to-blue-700 flex items-center justify-center">
+                                <div class="text-center text-white p-8">
+                                    <div class="text-6xl mb-6">
+                                        <i class="fas fa-users"></i>
+                                    </div>
+                                    <h3 class="text-3xl font-bold mb-4">50+ Experts</h3>
+                                    <p class="text-xl">Dedicated professionals leading the construction industry</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Floating stats -->
+                        <div class="absolute -bottom-6 -left-6 bg-white p-6 rounded-2xl shadow-2xl w-64">
+                            <div class="text-4xl font-bold text-blue-900 counter" data-target="15">0</div>
+                            <div class="text-lg font-medium text-gray-700">Years Average Experience</div>
+                        </div>
+                        
+                        <div class="absolute -top-6 -right-6 bg-gradient-to-r from-orange-500 to-orange-600 p-6 rounded-2xl shadow-2xl w-64 text-white">
+                            <div class="text-4xl font-bold counter" data-target="250">0</div>
+                            <div class="text-lg font-medium">Projects Completed</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Scroll indicator -->
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2">
+            <div class="flex flex-col items-center">
+                <span class="text-gray-500 mb-2 text-sm">Scroll to explore</span>
+                <div class="w-6 h-10 border-2 border-gray-300 rounded-full flex justify-center">
+                    <div class="w-1 h-3 bg-gradient-to-b from-blue-900 to-orange-500 rounded-full mt-2 animate-bounce"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Team Filter & Introduction -->
+    <section class="section-spacing bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl md:text-5xl font-bold mb-6">
+                    Our <span class="gradient-text">Leadership Team</span>
+                </h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    Filter by department to explore our leadership team's diverse expertise and experience.
+                </p>
+            </div>
+            
+            <!-- Interactive Filter -->
+            <div class="team-filter">
+                <button class="filter-btn active" data-filter="all">All Leaders</button>
+                <button class="filter-btn" data-filter="executive">Executive Team</button>
+                <button class="filter-btn" data-filter="operations">Operations</button>
+                <button class="filter-btn" data-filter="projects">Project Management</button>
+                <button class="filter-btn" data-filter="design">Design & Engineering</button>
+                <button class="filter-btn" data-filter="finance">Finance & Strategy</button>
+            </div>
+            
+            <!-- Leadership Stats -->
+            <div class="grid md:grid-cols-4 gap-6 mb-16">
+                <div class="bg-gradient-to-br from-blue-50 to-white p-6 rounded-2xl text-center">
+                    <div class="text-4xl font-bold text-blue-900 counter" data-target="12">0</div>
+                    <div class="text-gray-700 font-medium">Leadership Members</div>
+                </div>
+                <div class="bg-gradient-to-br from-blue-50 to-white p-6 rounded-2xl text-center">
+                    <div class="text-4xl font-bold text-blue-900 counter" data-target="185">0</div>
+                    <div class="text-gray-700 font-medium">Combined Years Experience</div>
+                </div>
+                <div class="bg-gradient-to-br from-blue-50 to-white p-6 rounded-2xl text-center">
+                    <div class="text-4xl font-bold text-blue-900 counter" data-target="28">0</div>
+                    <div class="text-gray-700 font-medium">Professional Certifications</div>
+                </div>
+                <div class="bg-gradient-to-br from-blue-50 to-white p-6 rounded-2xl text-center">
+                    <div class="text-4xl font-bold text-blue-900 counter" data-target="98">0</div>
+                    <div class="text-gray-700 font-medium">Client Satisfaction Rate</div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Leadership Team Grid -->
+    <section id="team" class="section-spacing bg-gray-50">
+        <div class="container mx-auto px-6">
+            <!-- Executive Team -->
+            <div class="mb-16">
+                <div class="flex items-center mb-10">
+                    <div class="w-12 h-12 rounded-full bg-gradient-to-r from-blue-900 to-blue-700 flex items-center justify-center mr-4">
+                        <i class="fas fa-crown text-white"></i>
+                    </div>
+                    <h3 class="text-3xl font-bold">Executive Leadership</h3>
+                </div>
+                
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- CEO -->
+                    <div class="leader-card" data-department="executive">
+                        <div class="leader-image-container">
+                            <div class="leader-badge">CEO</div>
+                            <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Michael Rodriguez" class="leader-image">
+                            <div class="leader-overlay"></div>
+                        </div>
+                        <div class="leader-info">
+                            <h4 class="leader-name">Michael Rodriguez</h4>
+                            <div class="leader-title">Chief Executive Officer</div>
+                            <p class="leader-bio">With 25+ years in construction, Michael founded Emzeeline with a vision for quality and innovation.</p>
+                            <div class="leader-stats">
+                                <div class="stat-item">
+                                    <div class="stat-number">25</div>
+                                    <div class="stat-label">Years</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-number">250+</div>
+                                    <div class="stat-label">Projects</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-number">MBA</div>
+                                    <div class="stat-label">Education</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- COO -->
+                    <div class="leader-card" data-department="executive operations">
+                        <div class="leader-image-container">
+                            <div class="leader-badge">COO</div>
+                            <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Sarah Chen" class="leader-image">
+                            <div class="leader-overlay"></div>
+                        </div>
+                        <div class="leader-info">
+                            <h4 class="leader-name">Sarah Chen</h4>
+                            <div class="leader-title">Chief Operations Officer</div>
+                            <p class="leader-bio">Sarah ensures operational excellence across all projects with her exceptional management skills.</p>
+                            <div class="leader-stats">
+                                <div class="stat-item">
+                                    <div class="stat-number">18</div>
+                                    <div class="stat-label">Years</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-number">98%</div>
+                                    <div class="stat-label">On Time</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-number">PMP</div>
+                                    <div class="stat-label">Certified</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- CFO -->
+                    <div class="leader-card" data-department="executive finance">
+                        <div class="leader-image-container">
+                            <div class="leader-badge">CFO</div>
+                            <img src="https://images.unsplash.com/photo-1582750433449-648ed127bb54?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Robert Johnson" class="leader-image">
+                            <div class="leader-overlay"></div>
+                        </div>
+                        <div class="leader-info">
+                            <h4 class="leader-name">Robert Johnson</h4>
+                            <div class="leader-title">Chief Financial Officer</div>
+                            <p class="leader-bio">Robert manages financial strategy, ensuring sustainable growth and optimal resource allocation.</p>
+                            <div class="leader-stats">
+                                <div class="stat-item">
+                                    <div class="stat-number">20</div>
+                                    <div class="stat-label">Years</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-number">CPA</div>
+                                    <div class="stat-label">Certified</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-number">$500M+</div>
+                                    <div class="stat-label">Managed</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Operations & Project Management -->
+            <div class="mb-16">
+                <div class="flex items-center mb-10">
+                    <div class="w-12 h-12 rounded-full bg-gradient-to-r from-blue-700 to-blue-500 flex items-center justify-center mr-4">
+                        <i class="fas fa-hard-hat text-white"></i>
+                    </div>
+                    <h3 class="text-3xl font-bold">Operations & Project Management</h3>
+                </div>
+                
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Operations Director -->
+                    <div class="leader-card" data-department="operations">
+                        <div class="leader-image-container">
+                            <div class="leader-badge">Director</div>
+                            <img src="https://images.unsplash.com/photo-1551836026-d5c2c5af78e4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="James Wilson" class="leader-image">
+                            <div class="leader-overlay"></div>
+                        </div>
+                        <div class="leader-info">
+                            <h4 class="leader-name">James Wilson</h4>
+                            <div class="leader-title">Operations Director</div>
+                            <p class="leader-bio">James oversees daily operations, ensuring efficiency and quality across all construction sites.</p>
+                            <div class="leader-stats">
+                                <div class="stat-item">
+                                    <div class="stat-number">15</div>
+                                    <div class="stat-label">Years</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-number">50+</div>
+                                    <div class="stat-label">Teams</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-number">LEED</div>
+                                    <div class="stat-label">Certified</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Senior Project Manager -->
+                    <div class="leader-card" data-department="projects">
+                        <div class="leader-image-container">
+                            <div class="leader-badge">Senior</div>
+                            <img src="https://images.unsplash.com/photo-1544725176-7c40e5a71c5e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Jessica Parker" class="leader-image">
+                            <div class="leader-overlay"></div>
+                        </div>
+                        <div class="leader-info">
+                            <h4 class="leader-name">Jessica Parker</h4>
+                            <div class="leader-title">Senior Project Manager</div>
+                            <p class="leader-bio">Jessica manages complex construction timelines while maintaining highest quality standards.</p>
+                            <div class="leader-stats">
+                                <div class="stat-item">
+                                    <div class="stat-number">12</div>
+                                    <div class="stat-label">Years</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-number">45+</div>
+                                    <div class="stat-label">Projects</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-number">PMP</div>
+                                    <div class="stat-label">Certified</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Safety Director -->
+                    <div class="leader-card" data-department="operations">
+                        <div class="leader-image-container">
+                            <div class="leader-badge">Safety</div>
+                            <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Amanda Lee" class="leader-image">
+                            <div class="leader-overlay"></div>
+                        </div>
+                        <div class="leader-info">
+                            <h4 class="leader-name">Amanda Lee</h4>
+                            <div class="leader-title">Safety Director</div>
+                            <p class="leader-bio">Amanda ensures all projects meet the highest safety standards with zero tolerance for compromise.</p>
+                            <div class="leader-stats">
+                                <div class="stat-item">
+                                    <div class="stat-number">14</div>
+                                    <div class="stat-label">Years</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-number">0</div>
+                                    <div class="stat-label">Major Incidents</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-number">OSHA</div>
+                                    <div class="stat-label">Certified</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Design & Engineering -->
+            <div>
+                <div class="flex items-center mb-10">
+                    <div class="w-12 h-12 rounded-full bg-gradient-to-r from-orange-500 to-orange-400 flex items-center justify-center mr-4">
+                        <i class="fas fa-drafting-compass text-white"></i>
+                    </div>
+                    <h3 class="text-3xl font-bold">Design & Engineering</h3>
+                </div>
+                
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Head Architect -->
+                    <div class="leader-card" data-department="design">
+                        <div class="leader-image-container">
+                            <div class="leader-badge">Architect</div>
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="David Williams" class="leader-image">
+                            <div class="leader-overlay"></div>
+                        </div>
+                        <div class="leader-info">
+                            <h4 class="leader-name">David Williams</h4>
+                            <div class="leader-title">Head Architect</div>
+                            <p class="leader-bio">Award-winning architect with a passion for sustainable design and innovative building solutions.</p>
+                            <div class="leader-stats">
+                                <div class="stat-item">
+                                    <div class="stat-number">18</div>
+                                    <div class="stat-label">Years</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-number">12</div>
+                                    <div class="stat-label">Awards</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-number">AIA</div>
+                                    <div class="stat-label">Member</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Chief Engineer -->
+                    <div class="leader-card" data-department="design">
+                        <div class="leader-image-container">
+                            <div class="leader-badge">Engineer</div>
+                            <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Thomas Brown" class="leader-image">
+                            <div class="leader-overlay"></div>
+                        </div>
+                        <div class="leader-info">
+                            <h4 class="leader-name">Thomas Brown</h4>
+                            <div class="leader-title">Chief Engineer</div>
+                            <p class="leader-bio">Thomas leads our engineering team, ensuring structural integrity and technical excellence.</p>
+                            <div class="leader-stats">
+                                <div class="stat-item">
+                                    <div class="stat-number">22</div>
+                                    <div class="stat-label">Years</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-number">PE</div>
+                                    <div class="stat-label">Licensed</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-number">PhD</div>
+                                    <div class="stat-label">Education</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Design Director -->
+                    <div class="leader-card" data-department="design">
+                        <div class="leader-image-container">
+                            <div class="leader-badge">Design</div>
+                            <img src="https://images.unsplash.com/photo-1494790108755-2616b612b786?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Sophia Martinez" class="leader-image">
+                            <div class="leader-overlay"></div>
+                        </div>
+                        <div class="leader-info">
+                            <h4 class="leader-name">Sophia Martinez</h4>
+                            <div class="leader-title">Design Director</div>
+                            <p class="leader-bio">Sophia combines aesthetics with functionality to create spaces that inspire and endure.</p>
+                            <div class="leader-stats">
+                                <div class="stat-item">
+                                    <div class="stat-number">16</div>
+                                    <div class="stat-label">Years</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-number">300+</div>
+                                    <div class="stat-label">Designs</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-number">NCIDQ</div>
+                                    <div class="stat-label">Certified</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Organizational Structure -->
+    <section id="structure" class="section-spacing bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl md:text-5xl font-bold mb-6">
+                    Our <span class="gradient-text">Organizational Structure</span>
+                </h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    A clear hierarchy ensures efficient decision-making and streamlined operations across all departments.
+                </p>
+            </div>
+            
+            <div class="org-chart">
+                <!-- Simplified org chart visualization -->
+                <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-6 relative">
+                    <!-- CEO -->
+                    <div class="org-node ceo md:col-start-2 lg:col-start-3 text-center">
+                        <div class="text-blue-900 text-2xl mb-2"><i class="fas fa-crown"></i></div>
+                        <h4 class="font-bold text-lg">Michael Rodriguez</h4>
+                        <p class="text-sm text-orange-500">CEO</p>
+                    </div>
+                    
+                    <!-- Executive Team -->
+                    <div class="org-node md:col-start-1 lg:col-start-1 mt-12">
+                        <h4 class="font-bold">Sarah Chen</h4>
+                        <p class="text-sm text-blue-700">COO</p>
+                    </div>
+                    
+                    <div class="org-node md:col-start-2 lg:col-start-2 mt-12">
+                        <h4 class="font-bold">Robert Johnson</h4>
+                        <p class="text-sm text-blue-700">CFO</p>
+                    </div>
+                    
+                    <div class="org-node md:col-start-3 lg:col-start-4 mt-12">
+                        <h4 class="font-bold">David Williams</h4>
+                        <p class="text-sm text-blue-700">Head Architect</p>
+                    </div>
+                    
+                    <!-- Department Heads -->
+                    <div class="org-node mt-12">
+                        <h4 class="font-bold">James Wilson</h4>
+                        <p class="text-sm text-blue-700">Operations</p>
+                    </div>
+                    
+                    <div class="org-node mt-12">
+                        <h4 class="font-bold">Jessica Parker</h4>
+                        <p class="text-sm text-blue-700">Projects</p>
+                    </div>
+                    
+                    <div class="org-node mt-12">
+                        <h4 class="font-bold">Thomas Brown</h4>
+                        <p class="text-sm text-blue-700">Engineering</p>
+                    </div>
+                    
+                    <div class="org-node mt-12">
+                        <h4 class="font-bold">Sophia Martinez</h4>
+                        <p class="text-sm text-blue-700">Design</p>
+                    </div>
+                    
+                    <div class="org-node mt-12">
+                        <h4 class="font-bold">Amanda Lee</h4>
+                        <p class="text-sm text-blue-700">Safety</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12">
+                <p class="text-gray-600 italic">
+                    <i class="fas fa-info-circle text-blue-900 mr-2"></i>
+                    Our flat leadership structure promotes collaboration and rapid decision-making
+                </p>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Leadership Philosophy -->
+    <section class="section-spacing bg-gradient-to-br from-blue-900 to-blue-800">
+        <div class="container mx-auto px-6">
+            <div class="max-w-4xl mx-auto">
+                <div class="leadership-quote">
+                    <div class="quote-mark">"</div>
+                    <h3 class="text-3xl font-bold mb-6 text-white">Our Leadership Philosophy</h3>
+                    <p class="text-xl text-blue-100 mb-8">
+                        True leadership in construction isn't about commanding from an office—it's about understanding every detail on the ground, empowering teams, and building relationships that last long after the project is complete.
+                    </p>
+                    <div class="flex items-center">
+                        <div class="w-16 h-16 rounded-full overflow-hidden border-4 border-white/30 mr-4">
+                            <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" alt="Michael Rodriguez" class="w-full h-full object-cover">
+                        </div>
+                        <div>
+                            <h4 class="text-white font-bold text-lg">Michael Rodriguez</h4>
+                            <p class="text-blue-200">CEO, Emzeeline Contractors</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- CTA Section -->
+    <section class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="max-w-4xl mx-auto text-center">
+                <h2 class="text-4xl md:text-5xl font-bold mb-6">
+                    Partner with <span class="gradient-text">Expert Leadership</span>
+                </h2>
+                <p class="text-xl text-gray-600 mb-10 max-w-3xl mx-auto">
+                    Work with a team that combines visionary leadership with hands-on construction expertise. Let's build something extraordinary together.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-6 justify-center">
+                    <a href="#" class="bg-gradient-to-r from-blue-900 to-blue-700 text-white px-10 py-4 rounded-full font-bold text-lg hover:shadow-xl transition transform hover:-translate-y-1">
+                        Start Your Project <i class="fas fa-arrow-right ml-2"></i>
+                    </a>
+                    <a href="#" class="bg-white border-2 border-blue-900 text-blue-900 px-10 py-4 rounded-full font-bold text-lg hover:bg-blue-50 transition">
+                        <i class="fas fa-download mr-2"></i> Download Leadership Profiles
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer id="footer"></footer>
+
+    <!-- Scripts -->
+
+    <script src="headerandfooter.js"></script>
+
+    <script>
+        // Initialize GSAP
+        gsap.registerPlugin(ScrollTrigger);
+        
+        // Page load animations
+        document.addEventListener('DOMContentLoaded', function() {
+            // Animate hero section
+            gsap.from('h1', {
+                opacity: 0,
+                y: 50,
+                duration: 1,
+                ease: "power2.out"
+            });
+            
+            gsap.from('.text-xl', {
+                opacity: 0,
+                y: 30,
+                duration: 1,
+                delay: 0.2,
+                ease: "power2.out"
+            });
+            
+            // Animate floating stats
+            gsap.from('.absolute.-bottom-6', {
+                opacity: 0,
+                y: 30,
+                duration: 1,
+                delay: 0.5,
+                ease: "back.out(1.7)"
+            });
+            
+            gsap.from('.absolute.-top-6', {
+                opacity: 0,
+                y: -30,
+                duration: 1,
+                delay: 0.7,
+                ease: "back.out(1.7)"
+            });
+            
+            // Initialize team filter
+            initTeamFilter();
+            
+            // Initialize counters
+            initCounters();
+            
+            // Initialize scroll animations
+            initScrollAnimations();
+            
+            // Mobile menu toggle
+            document.getElementById('mobile-menu-btn').addEventListener('click', function() {
+                const mobileMenu = document.getElementById('mobile-menu');
+                mobileMenu.classList.toggle('hidden');
+            });
+        });
+        
+        function initTeamFilter() {
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            const leaderCards = document.querySelectorAll('.leader-card');
+            
+            filterButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    // Update active button
+                    filterButtons.forEach(btn => btn.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    const filterValue = this.getAttribute('data-filter');
+                    
+                    // Filter cards
+                    leaderCards.forEach(card => {
+                        const department = card.getAttribute('data-department');
+                        
+                        if (filterValue === 'all' || department.includes(filterValue)) {
+                            gsap.to(card, {
+                                opacity: 1,
+                                scale: 1,
+                                duration: 0.4,
+                                display: 'block'
+                            });
+                        } else {
+                            gsap.to(card, {
+                                opacity: 0,
+                                scale: 0.8,
+                                duration: 0.4,
+                                display: 'none'
+                            });
+                        }
+                    });
+                });
+            });
+        }
+        
+        function initCounters() {
+            const counters = document.querySelectorAll('.counter');
+            
+            counters.forEach(counter => {
+                const target = parseInt(counter.getAttribute('data-target'));
+                const duration = 2000;
+                const step = target / (duration / 16);
+                let current = 0;
+                
+                const updateCounter = () => {
+                    current += step;
+                    if (current < target) {
+                        counter.textContent = Math.floor(current);
+                        requestAnimationFrame(updateCounter);
+                    } else {
+                        counter.textContent = target;
+                    }
+                };
+                
+                // Start counter when element comes into view
+                ScrollTrigger.create({
+                    trigger: counter,
+                    start: "top 80%",
+                    onEnter: () => updateCounter()
+                });
+            });
+        }
+        
+        function initScrollAnimations() {
+            // Animate leader cards on scroll
+            gsap.utils.toArray('.leader-card').forEach((card, i) => {
+                gsap.from(card, {
+                    scrollTrigger: {
+                        trigger: card,
+                        start: "top 85%",
+                        toggleActions: "play none none reverse"
+                    },
+                    opacity: 0,
+                    y: 50,
+                    duration: 0.8,
+                    delay: i * 0.1,
+                    ease: "power2.out"
+                });
+            });
+            
+            // Animate section titles
+            gsap.utils.toArray('h2, h3').forEach((heading, i) => {
+                gsap.from(heading, {
+                    scrollTrigger: {
+                        trigger: heading,
+                        start: "top 80%",
+                        toggleActions: "play none none reverse"
+                    },
+                    opacity: 0,
+                    y: 30,
+                    duration: 1,
+                    ease: "power2.out"
+                });
+            });
+            
+            // Parallax effect for floating elements
+            const floatingElements = document.querySelectorAll('.floating-element');
+            floatingElements.forEach((element, i) => {
+                gsap.to(element, {
+                    scrollTrigger: {
+                        trigger: "body",
+                        start: "top top",
+                        end: "bottom bottom",
+                        scrub: true
+                    },
+                    y: (i + 1) * 50,
+                    rotation: 360,
+                    ease: "none"
+                });
+            });
+        }
+        
+        // Add hover effects to org chart nodes
+        document.querySelectorAll('.org-node').forEach(node => {
+            node.addEventListener('mouseenter', function() {
+                gsap.to(this, {
+                    scale: 1.05,
+                    duration: 0.3,
+                    ease: "power2.out"
+                });
+            });
+            
+            node.addEventListener('mouseleave', function() {
+                gsap.to(this, {
+                    scale: 1,
+                    duration: 0.3,
+                    ease: "power2.out"
+                });
+            });
+        });
+    </script>
+</body>
+</html>

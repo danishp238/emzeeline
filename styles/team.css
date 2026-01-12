@@ -1,0 +1,47 @@
+/* team.css - Only for team.html */
+
+/* UNIQUE: Leadership cards */
+.leader-card {
+    position: relative;
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 15px 35px rgba(14, 74, 139, 0.08);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    height: 100%;
+}
+
+.leader-card:hover {
+    transform: translateY(-15px);
+    box-shadow: 0 25px 50px rgba(14, 74, 139, 0.15);
+}
+
+/* ... (Rest of team-specific styles) */
+
+/* UNIQUE: Team filter */
+.team-filter {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 3rem;      
+}
+
+.filter-btn {
+    padding: 10px 25px;
+    background: white;
+    border: 2px solid #e5e7eb;
+    border-radius: 30px;
+    font-weight: 600;
+    color: #666;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.filter-btn:hover, .filter-btn.active {
+    background: linear-gradient(90deg, var(--primary-blue), var(--primary-light));
+    color: white;
+    border-color: transparent;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(14, 74, 139, 0.2);
+}

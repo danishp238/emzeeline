@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Company History & Corporate Profile | Emzeeline Contractors</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.4/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.4/ScrollTrigger.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.4/ScrollToPlugin.min.js"></script>
+    <style>
+        :root {
+            --primary-blue: #0E4A8B;
+            --primary-light: #1A5CA3;
+            --accent-orange: #FFA41B;
+            --dark-gray: #0a0a0a;
+            --light-gray: #f8fafc;
+            --card-bg: #ffffff;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--dark-gray);
+            background-color: var(--light-gray);
+            overflow-x: hidden;
+        }
+        
+        /* Custom smooth scroll */
+        .smooth-scroll {
+            scroll-behavior: smooth;
+        }
+        
+        /* Premium gradient text */
+        .gradient-text {
+            background: linear-gradient(90deg, var(--primary-blue), var(--accent-orange));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            font-weight: 900;
+        }
+        
+        .gradient-text-reverse {
+            background: linear-gradient(90deg, var(--accent-orange), var(--primary-blue));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            font-weight: 900;
+        }
+        
+        /* Section spacing */
+        .section-spacing {
+            padding: 6rem 0;
+        }
+        
+        @media (max-width: 768px) {
+            .section-spacing {
+                padding: 4rem 0;
+            }
+        }
+        
+        /* Premium background effects */
+        .premium-bg {
+            background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .premium-bg::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--primary-blue), transparent);
+        }
+        
+        /* Interactive timeline */
+        .history-timeline {
+            position: relative;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .history-timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 3px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--primary-blue), var(--accent-orange));
+            border-radius: 3px;
+        }
+        
+        @media (max-width: 768px) {
+            .history-timeline::before {
+                left: 30px;
+            }
+        }
+        
+        .timeline-item {
+            position: relative;
+            margin-bottom: 5rem;
+            width: 100%;
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        
+        .timeline-item.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .timeline-dot {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: white;
+            border: 5px solid;
+            z-index: 10;
+            box-shadow: 0 0 0 4px white, 0 4px 20px rgba(0, 0, 0, 0.15);
+        }
+        
+        @media (max-width: 768px) {
+            .timeline-dot {
+                left: 30px;
+            }
+        }
+        
+        .timeline-content {
+            width: calc(50% - 60px);
+            padding: 2.5rem;
+            background: var(--card-bg);
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(14, 74, 139, 0.08);
+            position: relative;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        
+        .timeline-content:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 30px 60px rgba(14, 74, 139, 0.15);
+        }
+        
+        .timeline-item:nth-child(odd) .timeline-content {
+            margin-left: auto;
+        }
+        
+        .timeline-item:nth-child(even) .timeline-content {
+            margin-right: auto;
+        }
+        
+        @media (max-width: 768px) {
+            .timeline-content {
+                width: calc(100% - 80px);
+                margin-left: 80px !important;
+                margin-right: 0 !important;
+            }
+        }
+        
+        /* Corporate profile cards */
+        .corporate-card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.05);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            height: 100%;
+            position: relative;
+        }
+        
+        .corporate-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 35px 70px rgba(14, 74, 139, 0.12);
+        }
+        
+        .corporate-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary-blue), var(--accent-orange));
+        }
+        
+        .card-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, var(--primary-blue), var(--primary-light));
+            color: white;
+            font-size: 2rem;
+            box-shadow: 0 10px 25px rgba(14, 74, 139, 0.2);
+        }
+        
+        /* Milestone markers */
+        .milestone-marker {
+            position: absolute;
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            color: white;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+            z-index: 5;
+        }
+        
+        /* Animated background elements */
+        .bg-element {
+            position: absolute;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-blue), var(--accent-orange));
+            opacity: 0.05;
+            z-index: -1;
+            animation: float 20s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            25% { transform: translate(20px, -20px) rotate(90deg); }
+            50% { transform: translate(0, -40px) rotate(180deg); }
+            75% { transform: translate(-20px, -20px) rotate(270deg); }
+        }
+        
+        /* Interactive stats */
+        .stat-card {
+            background: linear-gradient(135deg, var(--primary-blue), var(--primary-light));
+            color: white;
+            border-radius: 20px;
+            padding: 2.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0) 70%);
+        }
+        
+        .stat-number {
+            font-size: 3.5rem;
+            font-weight: 800;
+            line-height: 1;
+            margin-bottom: 0.5rem;
+            font-variant-numeric: tabular-nums;
+        }
+        
+        /* Progress timeline */
+        .progress-timeline {
+            position: relative;
+            height: 8px;
+            background: #e5e7eb;
+            border-radius: 4px;
+            overflow: hidden;
+            margin: 2rem 0;
+        }
+        
+        .progress-fill {
+            position: absolute;
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary-blue), var(--accent-orange));
+            border-radius: 4px;
+            width: 0;
+            transition: width 2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        
+        /* Interactive map */
+        .interactive-map {
+            position: relative;
+            height: 400px;
+            background: linear-gradient(135deg, #f1f5f9, #e2e8f0);
+            border-radius: 20px;
+            overflow: hidden;
+        }
+        
+        .map-marker {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--accent-orange);
+            border: 3px solid white;
+            box-shadow: 0 4px 15px rgba(255, 164, 27, 0.4);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .map-marker:hover {
+            transform: scale(1.5);
+        }
+        
+        .map-marker::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: var(--accent-orange);
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 0.7; }
+            100% { transform: scale(3); opacity: 0; }
+        }
+        
+        /* Decorative lines */
+        .decorative-line {
+            position: relative;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--primary-blue), transparent);
+            margin: 3rem 0;
+        }
+        
+        /* Premium hover effects */
+        .hover-lift {
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        
+        .hover-lift:hover {
+            transform: translateY(-5px);
+        }
+        
+        /* Custom scroll indicator */
+        .scroll-indicator {
+            position: fixed;
+            right: 30px;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .indicator-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: rgba(14, 74, 139, 0.2);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .indicator-dot.active {
+            background-color: var(--primary-blue);
+            transform: scale(1.3);
+            box-shadow: 0 0 0 4px rgba(14, 74, 139, 0.1);
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 1024px) {
+            .stat-number {
+                font-size: 2.5rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .scroll-indicator {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body class="smooth-scroll">
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 bg-white/95 backdrop-blur-md shadow-lg">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center">
+                    <div class="w-16 h-16 rounded-full overflow-hidden border-2 border-blue-900/20 shadow-md">
+                        <img src="images/logo.png" alt="emzeeline logo" class="w-full h-full object-cover">
+                    </div>
+                    <a href="index.html" class="ml-3 text-2xl font-bold text-gray-900">Emzeeline<span class="text-orange-500">Contractors</span></a>
+                </div>
+                
+                <div class="hidden lg:flex items-center space-x-8">
+                    <a href="index.html" class="text-gray-700 hover:text-blue-900 font-medium transition">Home</a>
+                    <a href="about-us.html" class="text-gray-700 hover:text-blue-900 font-medium transition">About</a>
+                    <a href="leadership.html" class="text-gray-700 hover:text-blue-900 font-medium transition">Leadership</a>
+                    <a href="history.html" class="text-blue-900 font-bold">History & Profile</a>
+                    <a href="#" class="text-gray-700 hover:text-blue-900 font-medium transition">Services</a>
+                    <a href="#" class="bg-gradient-to-r from-blue-900 to-blue-700 text-white px-6 py-2 rounded-full font-medium hover:shadow-lg transition">Contact</a>
+                </div>
+                
+                <button id="mobile-menu-btn" class="lg:hidden text-gray-700">
+                    <i class="fas fa-bars text-2xl"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Scroll indicator -->
+    <div class="scroll-indicator">
+        <div class="indicator-dot active" data-section="hero"></div>
+        <div class="indicator-dot" data-section="timeline"></div>
+        <div class="indicator-dot" data-section="milestones"></div>
+        <div class="indicator-dot" data-section="profile"></div>
+        <div class="indicator-dot" data-section="values"></div>
+        <div class="indicator-dot" data-section="future"></div>
+    </div>
+    
+    <!-- Hero Section -->
+    <section id="hero" class="relative min-h-screen flex items-center pt-24 overflow-hidden premium-bg">
+        <!-- Background elements -->
+        <div class="bg-element w-96 h-96 -top-48 -left-48"></div>
+        <div class="bg-element w-80 h-80 bottom-20 right-20" style="animation-delay: 5s;"></div>
+        <div class="bg-element w-64 h-64 top-1/4 right-1/4" style="animation-delay: 10s;"></div>
+        
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="max-w-6xl mx-auto">
+                <div class="grid lg:grid-cols-2 gap-12 items-center">
+                    <div>
+                        <div class="inline-flex items-center px-4 py-2 rounded-full bg-gradient-to-r from-blue-900/10 to-blue-900/5 border border-blue-900/20 mb-6">
+                            <span class="text-blue-900 font-semibold text-sm">EST. 2008</span>
+                        </div>
+                        
+                        <h1 class="text-5xl md:text-7xl font-black mb-6 leading-tight">
+                            <span class="block">Our Journey</span>
+                            <span class="gradient-text">Through Time</span>
+                        </h1>
+                        
+                        <p class="text-xl text-gray-600 mb-10 max-w-2xl">
+                            From a small local contractor to an industry leader, explore the milestones that shaped Emzeeline Contractors into the premier construction company it is today.
+                        </p>
+                        
+                        <div class="flex flex-wrap gap-4">
+                            <a href="#timeline" class="bg-gradient-to-r from-blue-900 to-blue-700 text-white px-8 py-3 rounded-full font-bold text-lg hover:shadow-xl transition-all transform hover:-translate-y-1">
+                                Explore Our History <i class="fas fa-history ml-2"></i>
+                            </a>
+                            <a href="#profile" class="bg-white border-2 border-blue-900 text-blue-900 px-8 py-3 rounded-full font-bold text-lg hover:bg-blue-50 transition">
+                                <i class="fas fa-building mr-2"></i> Corporate Profile
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <div class="relative">
+                        <div class="relative rounded-3xl overflow-hidden shadow-2xl">
+                            <div class="aspect-[4/3] bg-gradient-to-br from-blue-900 to-blue-700 flex items-center justify-center">
+                                <div class="text-center text-white p-8">
+                                    <div class="text-6xl mb-6">
+                                        <i class="fas fa-landmark"></i>
+                                    </div>
+                                    <h3 class="text-3xl font-bold mb-4">15+ Years of Excellence</h3>
+                                    <p class="text-xl">Building legacies, shaping skylines</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Floating decade markers -->
+                        <div class="absolute -top-6 -left-6 bg-white p-4 rounded-2xl shadow-2xl w-40">
+                            <div class="text-2xl font-black text-blue-900">2008</div>
+                            <div class="text-sm font-medium text-gray-700">Company Founded</div>
+                        </div>
+                        
+                        <div class="absolute -bottom-6 -right-6 bg-gradient-to-r from-orange-500 to-orange-600 p-4 rounded-2xl shadow-2xl w-40 text-white">
+                            <div class="text-2xl font-black">2023</div>
+                            <div class="text-sm font-medium">Industry Leader</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Scroll indicator -->
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2">
+            <div class="flex flex-col items-center">
+                <span class="text-gray-500 mb-2 text-sm">Scroll to journey through time</span>
+                <div class="w-6 h-10 border-2 border-gray-300 rounded-full flex justify-center">
+                    <div class="w-1 h-3 bg-gradient-to-b from-blue-900 to-orange-500 rounded-full mt-2 animate-bounce"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Interactive Timeline -->
+    <section id="timeline" class="section-spacing bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-black mb-6">
+                    Our <span class="gradient-text">Historical Timeline</span>
+                </h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    Follow our journey from humble beginnings to industry leadership through key moments that defined our growth.
+                </p>
+            </div>
+            
+            <div class="history-timeline">
+                <!-- 2008 - Foundation -->
+                <div class="timeline-item">
+                    <div class="timeline-dot" style="border-color: var(--primary-blue);"></div>
+                    <div class="timeline-content">
+                        <div class="flex items-center mb-4">
+                            <div class="text-5xl font-black text-blue-900/20 mr-4">2008</div>
+                            <div class="bg-gradient-to-r from-blue-900 to-blue-700 text-white px-4 py-1 rounded-full text-sm font-bold">
+                                Foundation
+                            </div>
+                        </div>
+                        <h3 class="text-2xl font-black mb-4 text-blue-900">The Beginning of a Legacy</h3>
+                        <p class="text-gray-600 mb-4">
+                            Founded by Michael Rodriguez with just 5 employees and a single pickup truck. Our first project was a residential renovation that set our standard for quality.
+                        </p>
+                        <div class="flex items-center text-sm text-gray-500">
+                            <i class="fas fa-users mr-2"></i>
+                            <span>5 employees</span>
+                            <span class="mx-3">•</span>
+                            <i class="fas fa-project-diagram mr-2"></i>
+                            <span>1 project</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 2011 - First Major Project -->
+                <div class="timeline-item">
+                    <div class="timeline-dot" style="border-color: var(--primary-light);"></div>
+                    <div class="timeline-content">
+                        <div class="flex items-center mb-4">
+                            <div class="text-5xl font-black text-blue-900/20 mr-4">2011</div>
+                            <div class="bg-gradient-to-r from-blue-800 to-blue-600 text-white px-4 py-1 rounded-full text-sm font-bold">
+                                Growth
+                            </div>
+                        </div>
+                        <h3 class="text-2xl font-black mb-4 text-blue-900">First Commercial Project</h3>
+                        <p class="text-gray-600 mb-4">
+                            Successfully completed our first commercial building—a 3-story office complex that earned us recognition in the local business community.
+                        </p>
+                        <div class="flex items-center text-sm text-gray-500">
+                            <i class="fas fa-chart-line mr-2"></i>
+                            <span>200% revenue growth</span>
+                            <span class="mx-3">•</span>
+                            <i class="fas fa-user-plus mr-2"></i>
+                            <span>15 employees</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 2014 - Sustainability Focus -->
+                <div class="timeline-item">
+                    <div class="timeline-dot" style="border-color: var(--accent-orange);"></div>
+                    <div class="timeline-content">
+                        <div class="flex items-center mb-4">
+                            <div class="text-5xl font-black text-blue-900/20 mr-4">2014</div>
+                            <div class="bg-gradient-to-r from-green-600 to-green-500 text-white px-4 py-1 rounded-full text-sm font-bold">
+                                Innovation
+                            </div>
+                        </div>
+                        <h3 class="text-2xl font-black mb-4 text-blue-900">Green Building Initiative</h3>
+                        <p class="text-gray-600 mb-4">
+                            Launched our sustainable construction division, becoming early adopters of green building technologies and earning our first LEED certification.
+                        </p>
+                        <div class="flex items-center text-sm text-gray-500">
+                            <i class="fas fa-leaf mr-2"></i>
+                            <span>First LEED project</span>
+                            <span class="mx-3">•</span>
+                            <i class="fas fa-industry mr-2"></i>
+                            <span>New division formed</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 2017 - National Expansion -->
+                <div class="timeline-item">
+                    <div class="timeline-dot" style="border-color: #4F46E5;"></div>
+                    <div class="timeline-content">
+                        <div class="flex items-center mb-4">
+                            <div class="text-5xl font-black text-blue-900/20 mr-4">2017</div>
+                            <div class="bg-gradient-to-r from-purple-600 to-purple-500 text-white px-4 py-1 rounded-full text-sm font-bold">
+                                Expansion
+                            </div>
+                        </div>
+                        <h3 class="text-2xl font-black mb-4 text-blue-900">Going National</h3>
+                        <p class="text-gray-600 mb-4">
+                            Expanded operations to three additional states, opening regional offices and establishing ourselves as a national construction provider.
+                        </p>
+                        <div class="flex items-center text-sm text-gray-500">
+                            <i class="fas fa-map-marked-alt mr-2"></i>
+                            <span>4 states</span>
+                            <span class="mx-3">•</span>
+                            <i class="fas fa-building mr-2"></i>
+                            <span>3 regional offices</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 2020 - Industry Recognition -->
+                <div class="timeline-item">
+                    <div class="timeline-dot" style="border-color: #DC2626;"></div>
+                    <div class="timeline-content">
+                        <div class="flex items-center mb-4">
+                            <div class="text-5xl font-black text-blue-900/20 mr-4">2020</div>
+                            <div class="bg-gradient-to-r from-red-600 to-red-500 text-white px-4 py-1 rounded-full text-sm font-bold">
+                                Excellence
+                            </div>
+                        </div>
+                        <h3 class="text-2xl font-black mb-4 text-blue-900">Industry Awards & Recognition</h3>
+                        <p class="text-gray-600 mb-4">
+                            Received the "Excellence in Construction" award and ranked among the top 100 construction companies nationally by Construction Executive magazine.
+                        </p>
+                        <div class="flex items-center text-sm text-gray-500">
+                            <i class="fas fa-award mr-2"></i>
+                            <span>National award</span>
+                            <span class="mx-3">•</span>
+                            <i class="fas fa-trophy mr-2"></i>
+                            <span>Top 100 ranking</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 2023 - Present Day -->
+                <div class="timeline-item">
+                    <div class="timeline-dot" style="border-color: #10B981;"></div>
+                    <div class="timeline-content">
+                        <div class="flex items-center mb-4">
+                            <div class="text-5xl font-black text-blue-900/20 mr-4">2023</div>
+                            <div class="bg-gradient-to-r from-emerald-600 to-emerald-500 text-white px-4 py-1 rounded-full text-sm font-bold">
+                                Leadership
+                            </div>
+                        </div>
+                        <h3 class="text-2xl font-black mb-4 text-blue-900">Industry Leadership & Innovation</h3>
+                        <p class="text-gray-600 mb-4">
+                            Today, Emzeeline Contractors leads the industry with 250+ successful projects, 50+ expert team members, and pioneering sustainable construction technologies.
+                        </p>
+                        <div class="flex items-center text-sm text-gray-500">
+                            <i class="fas fa-chart-bar mr-2"></i>
+                            <span>250+ projects</span>
+                            <span class="mx-3">•</span>
+                            <i class="fas fa-users mr-2"></i>
+                            <span>50+ experts</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Key Milestones -->
+    <section id="milestones" class="section-spacing premium-bg">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-black mb-6">
+                    Key <span class="gradient-text-reverse">Milestones</span>
+                </h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    Significant achievements that mark our journey and demonstrate our commitment to excellence.
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="corporate-card p-8 text-center">
+                    <div class="card-icon mx-auto">
+                        <i class="fas fa-medal"></i>
+                    </div>
+                    <h3 class="text-2xl font-black mb-4 text-blue-900">Award Recognition</h3>
+                    <p class="text-gray-600 mb-6">15+ industry awards including "Excellence in Construction" and "Sustainable Builder of the Year."</p>
+                    <div class="text-sm text-blue-700 font-semibold">Since 2015</div>
+                </div>
+                
+                <div class="corporate-card p-8 text-center">
+                    <div class="card-icon mx-auto">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <h3 class="text-2xl font-black mb-4 text-blue-900">Sustainability Leadership</h3>
+                    <p class="text-gray-600 mb-6">40% reduction in carbon footprint across all projects through innovative green building practices.</p>
+                    <div class="text-sm text-blue-700 font-semibold">Achieved 2022</div>
+                </div>
+                
+                <div class="corporate-card p-8 text-center">
+                    <div class="card-icon mx-auto">
+                        <i class="fas fa-expand-arrows-alt"></i>
+                    </div>
+                    <h3 class="text-2xl font-black mb-4 text-blue-900">National Presence</h3>
+                    <p class="text-gray-600 mb-6">Operations expanded to 8 states with regional offices serving major metropolitan areas.</p>
+                    <div class="text-sm text-blue-700 font-semibold">Completed 2021</div>
+                </div>
+                
+                <div class="corporate-card p-8 text-center">
+                    <div class="card-icon mx-auto">
+                        <i class="fas fa-user-check"></i>
+                    </div>
+                    <h3 class="text-2xl font-black mb-4 text-blue-900">Client Satisfaction</h3>
+                    <p class="text-gray-600 mb-6">Maintained 98% client satisfaction rate with over 200 positive testimonials and repeat clients.</p>
+                    <div class="text-sm text-blue-700 font-semibold">Ongoing</div>
+                </div>
+            </div>
+            
+            <!-- Milestone visualization -->
+            <div class="mt-20">
+                <div class="text-center mb-12">
+                    <h3 class="text-3xl font-black mb-4">Growth Trajectory</h3>
+                    <p class="text-gray-600 max-w-2xl mx-auto">Our consistent growth in projects, team size, and revenue over the years</p>
+                </div>
+                
+                <div class="bg-white rounded-2xl p-8 shadow-xl">
+                    <div class="progress-timeline">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+                    
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mt-8">
+                        <div class="text-center">
+                            <div class="stat-number" id="projectsCounter">0</div>
+                            <div class="text-gray-600">Total Projects</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="stat-number" id="teamCounter">0</div>
+                            <div class="text-gray-600">Team Members</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="stat-number" id="statesCounter">0</div>
+                            <div class="text-gray-600">States</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="stat-number" id="satisfactionCounter">0%</div>
+                            <div class="text-gray-600">Client Satisfaction</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Corporate Profile -->
+    <section id="profile" class="section-spacing bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-black mb-6">
+                    Corporate <span class="gradient-text">Profile</span>
+                </h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    An overview of our company structure, operations, and strategic positioning in the construction industry.
+                </p>
+            </div>
+            
+            <div class="grid lg:grid-cols-2 gap-12 items-center mb-16">
+                <div>
+                    <h3 class="text-3xl font-black mb-6 text-blue-900">Who We Are Today</h3>
+                    <p class="text-gray-600 mb-6 text-lg">
+                        Emzeeline Contractors has evolved from a local construction firm into a nationally recognized leader in sustainable, innovative building solutions.
+                    </p>
+                    <p class="text-gray-600 mb-8">
+                        With headquarters in Building City and regional offices across 8 states, we combine local expertise with national resources to deliver exceptional results. Our integrated approach to design, engineering, and construction ensures seamless project delivery from concept to completion.
+                    </p>
+                    
+                    <div class="stat-card hover-lift">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <div class="stat-number">250+</div>
+                                <div class="text-blue-100 text-lg">Projects Completed</div>
+                            </div>
+                            <div class="text-5xl opacity-50">
+                                <i class="fas fa-building"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="interactive-map">
+                    <!-- Map visualization -->
+                    <div class="map-marker" style="top: 30%; left: 40%;" data-location="Headquarters"></div>
+                    <div class="map-marker" style="top: 50%; left: 60%;" data-location="Regional Office"></div>
+                    <div class="map-marker" style="top: 70%; left: 30%;" data-location="Regional Office"></div>
+                    <div class="map-marker" style="top: 40%; left: 70%;" data-location="Regional Office"></div>
+                    
+                    <div class="absolute bottom-6 left-6 bg-white/90 backdrop-blur-sm p-4 rounded-lg shadow-lg">
+                        <h4 class="font-bold text-blue-900 mb-2">National Presence</h4>
+                        <p class="text-sm text-gray-600">8 states • 4 regional offices</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Company divisions -->
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="corporate-card p-8">
+                    <h3 class="text-2xl font-black mb-4 text-blue-900">Res

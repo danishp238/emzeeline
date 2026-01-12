@@ -1,0 +1,118 @@
+/* base.css - Load on every page */
+
+/* Reset & Base */
+
+:root {
+    --primary-blue: #0E4A8B;
+    --primary-light: #1A5CA3;
+    --accent-orange: #FFA41B;
+    --dark-gray: #1a1a1a;
+    --light-gray: #f8fafc;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    overflow-x: hidden;
+    color: #1a1a1a;
+    background-color: #f8fafc;
+    /* Present in mission&vision */
+}
+
+/* Common Gradient Text Classes */
+.gradient-text {
+    background: linear-gradient(90deg, #0E4A8B 0%, #FFA41B 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+/* mission&vision has slightly different gradient but same purpose */
+.text-gradient {
+    background: linear-gradient(90deg, #0E4A8B, #FFA41B);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+/* Common Spacing */
+.section-spacing {
+    padding: 6rem 0;
+}
+
+.section-padding {
+    padding: 5rem 0;
+    /* From index.html */
+}
+
+/* UNIQUE: Custom scrollbar */
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(to bottom, var(--primary-blue), var(--accent-orange));
+    border-radius: 5px;
+}
+
+/* Common Media Queries */
+@media (max-width: 768px) {
+    .section-spacing {
+        padding: 4rem 0;
+    }
+
+    .section-padding {
+        padding: 3rem 0;
+    }
+}
+
+/* Common Animation */
+@keyframes float {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-20px);
+    }
+}
+
+.float-animation {
+    animation: float 6s ease-in-out infinite;
+}
+
+/* Common Utility Classes */
+.glow-effect {
+    box-shadow: 0 0 30px rgba(14, 74, 139, 0.3);
+}
+
+.gradient-border {
+    border: 3px solid transparent;
+    background: linear-gradient(white, white) padding-box,
+        linear-gradient(90deg, #0E4A8B, #FFA41B) border-box;
+}
+
+.counter {
+    font-variant-numeric: tabular-nums;
+}
+
+.floating-element {
+    position: absolute;
+    z-index: -1;
+    animation: float 8s ease-in-out infinite;
+}
