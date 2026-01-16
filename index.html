@@ -38,11 +38,11 @@
             }
         }
     </script>
-    </head>
+</head>
 
 <body class="font-sans text-dark">
 
-    
+
 
     <!-- Navigation -->
     <header id="header"></header>
@@ -496,7 +496,9 @@
     </footer>
 
     <!-- header and footer -->
-     <script src="headerandfooter.js"></script>
+    <script src="headerandfooter.js"></script>
+
+    <script src="mobile-menu.js"></script>
 
     <!-- Scripts -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
@@ -508,21 +510,7 @@
             offset: 100
         });
 
-        // Mobile menu toggle
-        const mobileMenuButton = document.getElementById('mobile-menu-button');
-        const mobileMenu = document.getElementById('mobile-menu');
-
-        mobileMenuButton.addEventListener('click', () => {
-            mobileMenu.classList.toggle('hidden');
-        });
-
-        // Close mobile menu when clicking a link
-        const mobileLinks = document.querySelectorAll('#mobile-menu a');
-        mobileLinks.forEach(link => {
-            link.addEventListener('click', () => {
-                mobileMenu.classList.add('hidden');
-            });
-        });
+        // mobile menu logic shifted to a seperate file.
 
         // Form submission
         const contactForm = document.getElementById('contactForm');

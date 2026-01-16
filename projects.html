@@ -1,0 +1,976 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Projects | Emzeeline Contractors | Premium Construction Portfolio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.4/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.4/ScrollTrigger.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <link rel="stylesheet" href="styles/base.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary': '#0E4A8B',
+                        'primary-light': '#1A5CA3',
+                        'secondary': '#FFA41B',
+                        'accent': '#2E8B57',
+                        'dark': '#1A1A1A',
+                        'light': '#F8F9FA',
+                        'gray-bg': '#F5F7FA'
+                    },
+                    fontFamily: {
+                        'sans': ['Inter', 'sans-serif'],
+                        'heading': ['Montserrat', 'sans-serif']
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 3s infinite',
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        /* Projects Page Specific Styles */
+        .hero-projects {
+            background: linear-gradient(rgba(14, 74, 139, 0.9), rgba(14, 74, 139, 0.95)),
+                        url('https://images.unsplash.com/photo-1504307651254-35680f356dfd?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        
+        .project-card {
+            transition: all 0.3s ease;
+            overflow: hidden;
+        }
+        
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 50px rgba(14, 74, 139, 0.15);
+        }
+        
+        .project-image-container {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .project-image {
+            transition: transform 0.7s ease;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .project-card:hover .project-image {
+            transform: scale(1.08);
+        }
+        
+        .project-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(14, 74, 139, 0.9), transparent);
+            padding: 2rem;
+            transform: translateY(20px);
+            opacity: 0;
+            transition: all 0.3s ease;
+        }
+        
+        .project-card:hover .project-overlay {
+            transform: translateY(0);
+            opacity: 1;
+        }
+        
+        .category-badge {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            z-index: 10;
+        }
+        
+        /* Timeline styles */
+        .project-timeline {
+            position: relative;
+        }
+        
+        .project-timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(to bottom, #0E4A8B, #FFA41B);
+            border-radius: 2px;
+        }
+        
+        .timeline-dot {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            border: 4px solid white;
+            box-shadow: 0 0 0 4px #0E4A8B;
+            z-index: 10;
+        }
+        
+        /* Stats counter animation */
+        .stat-number {
+            font-variant-numeric: tabular-nums;
+        }
+        
+        /* Filter button active state */
+        .filter-btn.active {
+            background: linear-gradient(135deg, #0E4A8B 0%, #1A5CA3 100%);
+            color: white;
+        }
+        
+        /* Interactive map elements */
+        .map-marker {
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .map-marker:hover {
+            transform: scale(1.3);
+        }
+        
+        /* Swiper customizations */
+        .testimonial-swiper .swiper-pagination-bullet {
+            width: 12px;
+            height: 12px;
+            background: #0E4A8B;
+            opacity: 0.3;
+        }
+        
+        .testimonial-swiper .swiper-pagination-bullet-active {
+            opacity: 1;
+            background: #0E4A8B;
+        }
+        
+        /* Custom shape for some project cards */
+        .custom-shape {
+            clip-path: polygon(0 0, 100% 0, 100% 85%, 0 100%);
+        }
+        
+        /* Progress indicator */
+        .progress-bar {
+            height: 4px;
+            width: 0;
+            background: linear-gradient(90deg, #0E4A8B, #FFA41B);
+            transition: width 0.3s ease;
+        }
+        
+        /* Glass effect */
+        .glass {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+    </style>
+</head>
+<body class="font-sans text-dark bg-light">
+    <!-- Header -->
+    <header id="header"></header>
+
+    <!-- Hero Section -->
+    <section class="hero-projects min-h-[70vh] flex items-center pt-20">
+        <div class="container mx-auto px-4 lg:px-8">
+            <div class="max-w-4xl mx-auto text-center text-white">
+                <h1 class="text-4xl md:text-5xl lg:text-6xl font-heading font-bold mb-6 leading-tight">
+                    Our <span class="text-secondary">Construction</span> Portfolio
+                </h1>
+                <p class="text-xl md:text-2xl text-gray-200 mb-10">
+                    Showcasing 15+ years of exceptional construction projects that have shaped communities and defined skylines.
+                </p>
+                
+                <!-- Stats -->
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mt-12">
+                    <div>
+                        <div class="text-3xl md:text-4xl font-bold mb-2 stat-number" data-target="250">0</div>
+                        <div class="text-gray-300">Projects Completed</div>
+                    </div>
+                    <div>
+                        <div class="text-3xl md:text-4xl font-bold mb-2 stat-number" data-target="98">0</div>
+                        <div class="text-gray-300">Client Satisfaction</div>
+                    </div>
+                    <div>
+                        <div class="text-3xl md:text-4xl font-bold mb-2 stat-number" data-target="15">0</div>
+                        <div class="text-gray-300">Years Experience</div>
+                    </div>
+                    <div>
+                        <div class="text-3xl md:text-4xl font-bold mb-2 stat-number" data-target="40">0</div>
+                        <div class="text-gray-300">Awards Won</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Filter & Grid -->
+    <section class="section-padding bg-gray-bg">
+        <div class="container mx-auto px-4 lg:px-8">
+            <!-- Filter Controls -->
+            <div class="flex flex-wrap justify-center gap-4 mb-12">
+                <button class="filter-btn active px-6 py-3 rounded-full bg-primary text-white font-medium transition-all">
+                    All Projects
+                </button>
+                <button class="filter-btn px-6 py-3 rounded-full bg-white shadow-card hover:shadow-card-hover text-dark font-medium transition-all" data-filter="residential">
+                    Residential
+                </button>
+                <button class="filter-btn px-6 py-3 rounded-full bg-white shadow-card hover:shadow-card-hover text-dark font-medium transition-all" data-filter="commercial">
+                    Commercial
+                </button>
+                <button class="filter-btn px-6 py-3 rounded-full bg-white shadow-card hover:shadow-card-hover text-dark font-medium transition-all" data-filter="industrial">
+                    Industrial
+                </button>
+                <button class="filter-btn px-6 py-3 rounded-full bg-white shadow-card hover:shadow-card-hover text-dark font-medium transition-all" data-filter="luxury">
+                    Luxury
+                </button>
+            </div>
+            
+            <!-- Projects Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="projects-grid">
+                <!-- Project 1 -->
+                <div class="project-card bg-white rounded-2xl overflow-hidden shadow-card hover:shadow-card-hover" data-category="residential luxury">
+                    <div class="project-image-container h-64">
+                        <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                             alt="Skyline Residences" class="project-image">
+                        <div class="category-badge">
+                            <span class="bg-gradient-to-r from-primary to-primary-light text-white text-xs font-bold px-3 py-1 rounded-full">Luxury</span>
+                        </div>
+                        <div class="project-overlay">
+                            <h3 class="text-white text-xl font-bold mb-2">Skyline Residences</h3>
+                            <p class="text-gray-200 text-sm">Downtown Metropolis</p>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-4">
+                            <div>
+                                <div class="flex items-center mb-2">
+                                    <i class="fas fa-bed text-primary mr-2"></i>
+                                    <span class="text-gray-700">4-5 Bedrooms</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <i class="fas fa-expand-arrows-alt text-primary mr-2"></i>
+                                    <span class="text-gray-700">3,200 - 4,800 sq.ft.</span>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <div class="text-2xl font-bold text-dark">$2.8M</div>
+                                <div class="text-gray-600 text-sm">Starting price</div>
+                            </div>
+                        </div>
+                        <p class="text-gray-700 mb-6">
+                            Ultra-premium downtown residences with panoramic city views, smart home automation, and exclusive amenities.
+                        </p>
+                        <div class="flex justify-between items-center">
+                            <div class="flex items-center">
+                                <div class="w-8 h-8 rounded-full bg-blue-100 flex items-center justify-center text-primary mr-2">
+                                    <i class="fas fa-check"></i>
+                                </div>
+                                <span class="text-sm text-gray-700">85% Sold</span>
+                            </div>
+                            <a href="#" class="text-primary font-medium hover:text-primary-light transition group">
+                                View Details <i class="fas fa-arrow-right ml-1 group-hover:translate-x-1 transition"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="project-card bg-white rounded-2xl overflow-hidden shadow-card hover:shadow-card-hover" data-category="commercial">
+                    <div class="project-image-container h-64 custom-shape">
+                        <img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                             alt="Corporate Hub Tower" class="project-image">
+                        <div class="category-badge">
+                            <span class="bg-gradient-to-r from-accent to-green-600 text-white text-xs font-bold px-3 py-1 rounded-full">Commercial</span>
+                        </div>
+                        <div class="project-overlay">
+                            <h3 class="text-white text-xl font-bold mb-2">Corporate Hub Tower</h3>
+                            <p class="text-gray-200 text-sm">Financial District</p>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-4">
+                            <div>
+                                <div class="flex items-center mb-2">
+                                    <i class="fas fa-building text-accent mr-2"></i>
+                                    <span class="text-gray-700">32 Floors</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <i class="fas fa-expand-arrows-alt text-accent mr-2"></i>
+                                    <span class="text-gray-700">850,000 sq.ft.</span>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <div class="text-2xl font-bold text-dark">LEED Platinum</div>
+                                <div class="text-gray-600 text-sm">Certification</div>
+                            </div>
+                        </div>
+                        <p class="text-gray-700 mb-6">
+                            State-of-the-art commercial tower with intelligent building systems, premium amenities, and sustainable design.
+                        </p>
+                        <div class="flex justify-between items-center">
+                            <div class="flex items-center">
+                                <div class="w-8 h-8 rounded-full bg-green-100 flex items-center justify-center text-accent mr-2">
+                                    <i class="fas fa-leaf"></i>
+                                </div>
+                                <span class="text-sm text-gray-700">Net Zero Energy</span>
+                            </div>
+                            <a href="#" class="text-primary font-medium hover:text-primary-light transition group">
+                                View Details <i class="fas fa-arrow-right ml-1 group-hover:translate-x-1 transition"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="project-card bg-white rounded-2xl overflow-hidden shadow-card hover:shadow-card-hover" data-category="industrial">
+                    <div class="project-image-container h-64">
+                        <img src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                             alt="Logistics Center" class="project-image">
+                        <div class="category-badge">
+                            <span class="bg-gradient-to-r from-secondary to-orange-500 text-white text-xs font-bold px-3 py-1 rounded-full">Industrial</span>
+                        </div>
+                        <div class="project-overlay">
+                            <h3 class="text-white text-xl font-bold mb-2">Advanced Logistics Center</h3>
+                            <p class="text-gray-200 text-sm">Industrial Zone</p>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-4">
+                            <div>
+                                <div class="flex items-center mb-2">
+                                    <i class="fas fa-warehouse text-secondary mr-2"></i>
+                                    <span class="text-gray-700">500,000 sq.ft.</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <i class="fas fa-truck-loading text-secondary mr-2"></i>
+                                    <span class="text-gray-700">80 Loading Docks</span>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <div class="text-2xl font-bold text-dark">Fully Automated</div>
+                                <div class="text-gray-600 text-sm">Robotic Systems</div>
+                            </div>
+                        </div>
+                        <p class="text-gray-700 mb-6">
+                            Cutting-edge industrial facility with automated logistics systems, sustainable energy sources, and advanced security.
+                        </p>
+                        <div class="flex justify-between items-center">
+                            <div class="flex items-center">
+                                <div class="w-8 h-8 rounded-full bg-orange-100 flex items-center justify-center text-secondary mr-2">
+                                    <i class="fas fa-robot"></i>
+                                </div>
+                                <span class="text-sm text-gray-700">AI Managed</span>
+                            </div>
+                            <a href="#" class="text-primary font-medium hover:text-primary-light transition group">
+                                View Details <i class="fas fa-arrow-right ml-1 group-hover:translate-x-1 transition"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 4 -->
+                <div class="project-card bg-white rounded-2xl overflow-hidden shadow-card hover:shadow-card-hover" data-category="residential luxury">
+                    <div class="project-image-container h-64">
+                        <img src="https://images.unsplash.com/photo-1600607687644-c7171b42498b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                             alt="Waterfront Villas" class="project-image">
+                        <div class="category-badge">
+                            <span class="bg-gradient-to-r from-primary to-primary-light text-white text-xs font-bold px-3 py-1 rounded-full">Luxury</span>
+                        </div>
+                        <div class="project-overlay">
+                            <h3 class="text-white text-xl font-bold mb-2">Waterfront Villas</h3>
+                            <p class="text-gray-200 text-sm">Exclusive Bay Area</p>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-4">
+                            <div>
+                                <div class="flex items-center mb-2">
+                                    <i class="fas fa-home text-primary mr-2"></i>
+                                    <span class="text-gray-700">Private Villas</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <i class="fas fa-water text-primary mr-2"></i>
+                                    <span class="text-gray-700">Direct Water Access</span>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <div class="text-2xl font-bold text-dark">$4.2M</div>
+                                <div class="text-gray-600 text-sm">Starting price</div>
+                            </div>
+                        </div>
+                        <p class="text-gray-700 mb-6">
+                            Exclusive waterfront community with private docks, bespoke interiors, and 24/7 concierge services.
+                        </p>
+                        <div class="flex justify-between items-center">
+                            <div class="flex items-center">
+                                <div class="w-8 h-8 rounded-full bg-blue-100 flex items-center justify-center text-primary mr-2">
+                                    <i class="fas fa-star"></i>
+                                </div>
+                                <span class="text-sm text-gray-700">5-Star Amenities</span>
+                            </div>
+                            <a href="#" class="text-primary font-medium hover:text-primary-light transition group">
+                                View Details <i class="fas fa-arrow-right ml-1 group-hover:translate-x-1 transition"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 5 -->
+                <div class="project-card bg-white rounded-2xl overflow-hidden shadow-card hover:shadow-card-hover" data-category="commercial">
+                    <div class="project-image-container h-64 custom-shape">
+                        <img src="https://images.unsplash.com/photo-1487956382158-bb926046304a?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                             alt="Retail & Leisure Complex" class="project-image">
+                        <div class="category-badge">
+                            <span class="bg-gradient-to-r from-accent to-green-600 text-white text-xs font-bold px-3 py-1 rounded-full">Commercial</span>
+                        </div>
+                        <div class="project-overlay">
+                            <h3 class="text-white text-xl font-bold mb-2">Retail & Leisure Complex</h3>
+                            <p class="text-gray-200 text-sm">City Center</p>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-4">
+                            <div>
+                                <div class="flex items-center mb-2">
+                                    <i class="fas fa-shopping-bag text-accent mr-2"></i>
+                                    <span class="text-gray-700">120 Retail Units</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <i class="fas fa-utensils text-accent mr-2"></i>
+                                    <span class="text-gray-700">40 Dining Options</span>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <div class="text-2xl font-bold text-dark">98% Leased</div>
+                                <div class="text-gray-600 text-sm">Occupancy Rate</div>
+                            </div>
+                        </div>
+                        <p class="text-gray-700 mb-6">
+                            Premier shopping and entertainment destination with luxury brands, fine dining, and immersive experiences.
+                        </p>
+                        <div class="flex justify-between items-center">
+                            <div class="flex items-center">
+                                <div class="w-8 h-8 rounded-full bg-green-100 flex items-center justify-center text-accent mr-2">
+                                    <i class="fas fa-users"></i>
+                                </div>
+                                <span class="text-sm text-gray-700">2M+ Visitors/Month</span>
+                            </div>
+                            <a href="#" class="text-primary font-medium hover:text-primary-light transition group">
+                                View Details <i class="fas fa-arrow-right ml-1 group-hover:translate-x-1 transition"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 6 -->
+                <div class="project-card bg-white rounded-2xl overflow-hidden shadow-card hover:shadow-card-hover" data-category="residential">
+                    <div class="project-image-container h-64">
+                        <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                             alt="Urban Lofts" class="project-image">
+                        <div class="category-badge">
+                            <span class="bg-gradient-to-r from-primary to-primary-light text-white text-xs font-bold px-3 py-1 rounded-full">Residential</span>
+                        </div>
+                        <div class="project-overlay">
+                            <h3 class="text-white text-xl font-bold mb-2">Urban Lofts District</h3>
+                            <p class="text-gray-200 text-sm">Arts Quarter</p>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-4">
+                            <div>
+                                <div class="flex items-center mb-2">
+                                    <i class="fas fa-paint-brush text-primary mr-2"></i>
+                                    <span class="text-gray-700">Artist-Inspired Design</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <i class="fas fa-expand-arrows-alt text-primary mr-2"></i>
+                                    <span class="text-gray-700">1,200 - 2,400 sq.ft.</span>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <div class="text-2xl font-bold text-dark">$850K</div>
+                                <div class="text-gray-600 text-sm">Starting price</div>
+                            </div>
+                        </div>
+                        <p class="text-gray-700 mb-6">
+                            Modern loft apartments in the heart of the arts district, featuring industrial-chic design and community art spaces.
+                        </p>
+                        <div class="flex justify-between items-center">
+                            <div class="flex items-center">
+                                <div class="w-8 h-8 rounded-full bg-blue-100 flex items-center justify-center text-primary mr-2">
+                                    <i class="fas fa-palette"></i>
+                                </div>
+                                <span class="text-sm text-gray-700">Creative Community</span>
+                            </div>
+                            <a href="#" class="text-primary font-medium hover:text-primary-light transition group">
+                                View Details <i class="fas fa-arrow-right ml-1 group-hover:translate-x-1 transition"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Load More Button -->
+            <div class="text-center mt-16">
+                <button id="load-more" class="px-10 py-4 bg-primary text-white rounded-lg font-bold hover:bg-primary-light transition shadow-card hover:shadow-card-hover">
+                    Load More Projects <i class="fas fa-arrow-down ml-2"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Timeline -->
+    <section class="section-padding bg-white">
+        <div class="container mx-auto px-4 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-4xl font-heading font-bold mb-6">Our <span class="text-primary">Project Journey</span></h2>
+                <p class="text-gray-700 text-lg">
+                    A timeline of milestone projects that have defined our growth and expertise.
+                </p>
+            </div>
+            
+            <div class="project-timeline max-w-4xl mx-auto">
+                <!-- Timeline Item 1 -->
+                <div class="flex flex-col md:flex-row items-center mb-16">
+                    <div class="md:w-1/2 md:pr-12 md:text-right mb-6 md:mb-0">
+                        <div class="bg-primary text-white px-6 py-2 rounded-full font-bold mb-4 inline-block">
+                            2008
+                        </div>
+                        <h3 class="text-2xl font-bold mb-3">First Residential Complex</h3>
+                        <p class="text-gray-700">Our inaugural project: A 20-unit residential complex that established our reputation for quality.</p>
+                    </div>
+                    <div class="relative md:w-1/2 flex justify-center">
+                        <div class="timeline-dot bg-primary"></div>
+                    </div>
+                    <div class="md:w-1/2 md:pl-12 mt-6 md:mt-0">
+                        <!-- Empty for alignment -->
+                    </div>
+                </div>
+
+                <!-- Timeline Item 2 -->
+                <div class="flex flex-col md:flex-row items-center mb-16">
+                    <div class="md:w-1/2 md:pr-12 mb-6 md:mb-0">
+                        <!-- Empty for alignment -->
+                    </div>
+                    <div class="relative md:w-1/2 flex justify-center">
+                        <div class="timeline-dot bg-primary"></div>
+                    </div>
+                    <div class="md:w-1/2 md:pl-12 mt-6 md:mt-0">
+                        <div class="bg-primary text-white px-6 py-2 rounded-full font-bold mb-4 inline-block">
+                            2012
+                        </div>
+                        <h3 class="text-2xl font-bold mb-3">First Commercial Tower</h3>
+                        <p class="text-gray-700">Expanded into commercial construction with a 15-story office building in the financial district.</p>
+                    </div>
+                </div>
+
+                <!-- Timeline Item 3 -->
+                <div class="flex flex-col md:flex-row items-center mb-16">
+                    <div class="md:w-1/2 md:pr-12 md:text-right mb-6 md:mb-0">
+                        <div class="bg-primary text-white px-6 py-2 rounded-full font-bold mb-4 inline-block">
+                            2016
+                        </div>
+                        <h3 class="text-2xl font-bold mb-3">Sustainable Innovation</h3>
+                        <p class="text-gray-700">First LEED Platinum certified building, pioneering our commitment to green construction.</p>
+                    </div>
+                    <div class="relative md:w-1/2 flex justify-center">
+                        <div class="timeline-dot bg-primary"></div>
+                    </div>
+                    <div class="md:w-1/2 md:pl-12 mt-6 md:mt-0">
+                        <!-- Empty for alignment -->
+                    </div>
+                </div>
+
+                <!-- Timeline Item 4 -->
+                <div class="flex flex-col md:flex-row items-center">
+                    <div class="md:w-1/2 md:pr-12 mb-6 md:mb-0">
+                        <!-- Empty for alignment -->
+                    </div>
+                    <div class="relative md:w-1/2 flex justify-center">
+                        <div class="timeline-dot bg-secondary"></div>
+                    </div>
+                    <div class="md:w-1/2 md:pl-12 mt-6 md:mt-0">
+                        <div class="bg-secondary text-white px-6 py-2 rounded-full font-bold mb-4 inline-block">
+                            2023
+                        </div>
+                        <h3 class="text-2xl font-bold mb-3">Luxury Waterfront Development</h3>
+                        <p class="text-gray-700">Most ambitious project to date: A $500M luxury waterfront community with sustainable design.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Project Locations Map -->
+    <section class="section-padding bg-gray-bg">
+        <div class="container mx-auto px-4 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-4xl font-heading font-bold mb-6">Projects Across <span class="text-primary">The Region</span></h2>
+                <p class="text-gray-700 text-lg">
+                    Our projects span across multiple cities, bringing quality construction to diverse communities.
+                </p>
+            </div>
+
+            <span>A world Map to be placed here</span>
+            
+            <div class="bg-white rounded-2xl shadow-card p-8">
+                <div class="relative h-96 rounded-xl overflow-hidden bg-gradient-to-br from-blue-50 to-gray-100">
+                    <!-- Simplified Map Visualization -->
+                    <div class="absolute inset-0 flex items-center justify-center">
+                        <div class="relative w-full h-full">
+                            <!-- Map locations -->
+                            <div class="absolute top-1/4 left-1/4 map-marker" data-city="Downtown Metropolis">
+                                <div class="w-6 h-6 bg-primary rounded-full border-4 border-white shadow-lg"></div>
+                                <div class="absolute top-full left-1/2 transform -translate-x-1/2 mt-2 bg-white px-3 py-1 rounded-lg shadow-lg whitespace-nowrap opacity-0 transition-opacity">
+                                    Downtown Metropolis
+                                </div>
+                            </div>
+                            <div class="absolute top-1/3 right-1/3 map-marker" data-city="Financial District">
+                                <div class="w-6 h-6 bg-accent rounded-full border-4 border-white shadow-lg"></div>
+                                <div class="absolute top-full left-1/2 transform -translate-x-1/2 mt-2 bg-white px-3 py-1 rounded-lg shadow-lg whitespace-nowrap opacity-0 transition-opacity">
+                                    Financial District
+                                </div>
+                            </div>
+                            <div class="absolute top-2/3 left-1/3 map-marker" data-city="Industrial Zone">
+                                <div class="w-6 h-6 bg-secondary rounded-full border-4 border-white shadow-lg"></div>
+                                <div class="absolute top-full left-1/2 transform -translate-x-1/2 mt-2 bg-white px-3 py-1 rounded-lg shadow-lg whitespace-nowrap opacity-0 transition-opacity">
+                                    Industrial Zone
+                                </div>
+                            </div>
+                            <div class="absolute bottom-1/4 right-1/4 map-marker" data-city="Exclusive Bay Area">
+                                <div class="w-6 h-6 bg-primary rounded-full border-4 border-white shadow-lg"></div>
+                                <div class="absolute top-full left-1/2 transform -translate-x-1/2 mt-2 bg-white px-3 py-1 rounded-lg shadow-lg whitespace-nowrap opacity-0 transition-opacity">
+                                    Exclusive Bay Area
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Map Legend -->
+                    <div class="absolute bottom-6 left-6 glass rounded-xl p-6 max-w-xs">
+                        <h3 class="text-xl font-bold mb-4">Project Locations</h3>
+                        <div class="space-y-3">
+                            <div class="flex items-center">
+                                <div class="w-4 h-4 bg-primary rounded-full mr-3"></div>
+                                <span class="text-gray-700">Residential Projects</span>
+                            </div>
+                            <div class="flex items-center">
+                                <div class="w-4 h-4 bg-accent rounded-full mr-3"></div>
+                                <span class="text-gray-700">Commercial Projects</span>
+                            </div>
+                            <div class="flex items-center">
+                                <div class="w-4 h-4 bg-secondary rounded-full mr-3"></div>
+                                <span class="text-gray-700">Industrial Projects</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Client Testimonials -->
+    <section class="section-padding bg-white">
+        <div class="container mx-auto px-4 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-4xl font-heading font-bold mb-6">Client <span class="text-primary">Testimonials</span></h2>
+                <p class="text-gray-700 text-lg">
+                    What our clients say about working with Emzeeline on their construction projects.
+                </p>
+            </div>
+            
+            <div class="swiper testimonial-swiper max-w-4xl mx-auto">
+                <div class="swiper-wrapper">
+                    <!-- Testimonial 1 -->
+                    <div class="swiper-slide">
+                        <div class="bg-gray-bg rounded-2xl p-8">
+                            <div class="flex items-center mb-6">
+                                <div class="w-16 h-16 rounded-full bg-gradient-to-r from-primary to-primary-light flex items-center justify-center text-white text-2xl font-bold mr-4">
+                                    JS
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-xl">James Sterling</h4>
+                                    <p class="text-gray-600">CEO, Sterling Enterprises</p>
+                                </div>
+                            </div>
+                            <p class="text-gray-700 text-lg italic">
+                                "Emzeeline transformed our vision for the corporate tower into reality with exceptional attention to detail. Their team's expertise in sustainable building practices resulted in a LEED Platinum certification we're incredibly proud of."
+                            </p>
+                            <div class="flex mt-6">
+                                <i class="fas fa-star text-yellow-400 mr-1"></i>
+                                <i class="fas fa-star text-yellow-400 mr-1"></i>
+                                <i class="fas fa-star text-yellow-400 mr-1"></i>
+                                <i class="fas fa-star text-yellow-400 mr-1"></i>
+                                <i class="fas fa-star text-yellow-400"></i>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Testimonial 2 -->
+                    <div class="swiper-slide">
+                        <div class="bg-gray-bg rounded-2xl p-8">
+                            <div class="flex items-center mb-6">
+                                <div class="w-16 h-16 rounded-full bg-gradient-to-r from-accent to-green-600 flex items-center justify-center text-white text-2xl font-bold mr-4">
+                                    MR
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-xl">Maria Rodriguez</h4>
+                                    <p class="text-gray-600">Managing Director, Urban Living</p>
+                                </div>
+                            </div>
+                            <p class="text-gray-700 text-lg italic">
+                                "The Skyline Residences project exceeded all expectations. Emzeeline's innovative approach to luxury living spaces created a property that's not just a building, but a lifestyle destination. The attention to architectural detail is remarkable."
+                            </p>
+                            <div class="flex mt-6">
+                                <i class="fas fa-star text-yellow-400 mr-1"></i>
+                                <i class="fas fa-star text-yellow-400 mr-1"></i>
+                                <i class="fas fa-star text-yellow-400 mr-1"></i>
+                                <i class="fas fa-star text-yellow-400 mr-1"></i>
+                                <i class="fas fa-star text-yellow-400"></i>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Testimonial 3 -->
+                    <div class="swiper-slide">
+                        <div class="bg-gray-bg rounded-2xl p-8">
+                            <div class="flex items-center mb-6">
+                                <div class="w-16 h-16 rounded-full bg-gradient-to-r from-secondary to-orange-500 flex items-center justify-center text-white text-2xl font-bold mr-4">
+                                    TK
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-xl">Thomas Keller</h4>
+                                    <p class="text-gray-600">Operations Director, Global Logistics Inc.</p>
+                                </div>
+                            </div>
+                            <p class="text-gray-700 text-lg italic">
+                                "Our automated logistics center was a complex project with tight deadlines. Emzeeline delivered ahead of schedule while maintaining the highest quality standards. Their expertise in industrial property development is second to none."
+                            </p>
+                            <div class="flex mt-6">
+                                <i class="fas fa-star text-yellow-400 mr-1"></i>
+                                <i class="fas fa-star text-yellow-400 mr-1"></i>
+                                <i class="fas fa-star text-yellow-400 mr-1"></i>
+                                <i class="fas fa-star text-yellow-400 mr-1"></i>
+                                <i class="fas fa-star text-yellow-400"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="swiper-pagination mt-8"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="gradient-bg py-20">
+        <div class="container mx-auto px-4 lg:px-8">
+            <div class="max-w-3xl mx-auto text-center">
+                <h2 class="text-4xl font-heading font-bold text-white mb-6">Ready to Start Your Construction Project?</h2>
+                <p class="text-xl text-gray-200 mb-10">
+                    Contact us today for a free consultation and quote. Let's build something amazing together.
+                </p>
+                <a href="#contact"
+                    class="bg-white text-primary px-10 py-4 rounded-lg font-bold text-lg hover:bg-opacity-90 transition inline-block">
+                    Get Your Free Quote
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="footer"></footer>
+
+    <!-- Scripts -->
+    <script src="headerandfooter.js"></script>
+    <script src="mobile-menu.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize Swiper testimonials
+            const testimonialSwiper = new Swiper('.testimonial-swiper', {
+                slidesPerView: 1,
+                spaceBetween: 30,
+                loop: true,
+                pagination: {
+                    el: '.swiper-pagination',
+                    clickable: true,
+                },
+                autoplay: {
+                    delay: 5000,
+                    disableOnInteraction: false,
+                },
+            });
+
+            // Project filtering
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            const projectCards = document.querySelectorAll('.project-card');
+            
+            filterButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    // Update active button
+                    filterButtons.forEach(btn => {
+                        btn.classList.remove('active', 'bg-primary', 'text-white');
+                        btn.classList.add('bg-white', 'text-dark', 'shadow-card');
+                    });
+                    
+                    this.classList.remove('bg-white', 'text-dark', 'shadow-card');
+                    this.classList.add('active', 'bg-primary', 'text-white');
+                    
+                    // Filter projects
+                    const filterValue = this.getAttribute('data-filter') || 'all';
+                    
+                    projectCards.forEach(card => {
+                        if (filterValue === 'all' || card.getAttribute('data-category').includes(filterValue)) {
+                            card.style.display = 'block';
+                            setTimeout(() => {
+                                card.style.opacity = '1';
+                            }, 10);
+                        } else {
+                            card.style.opacity = '0';
+                            setTimeout(() => {
+                                card.style.display = 'none';
+                            }, 300);
+                        }
+                    });
+                });
+            });
+
+            // Load more projects
+            const loadMoreBtn = document.getElementById('load-more');
+            if (loadMoreBtn) {
+                loadMoreBtn.addEventListener('click', function() {
+                    // In a real implementation, this would fetch more projects from an API
+                    // For this demo, we'll just show a message
+                    alert('In a real implementation, this would load more projects from the server. For this demo, all projects are already displayed.');
+                    
+                    // Change button text and disable
+                    this.innerHTML = 'All Projects Loaded <i class="fas fa-check ml-2"></i>';
+                    this.classList.remove('bg-primary', 'hover:bg-primary-light');
+                    this.classList.add('bg-gray-400', 'cursor-default');
+                    this.disabled = true;
+                });
+            }
+
+            // Animate stats counter
+            const statNumbers = document.querySelectorAll('.stat-number');
+            
+            const animateValue = (element, start, end, duration) => {
+                let startTimestamp = null;
+                const step = (timestamp) => {
+                    if (!startTimestamp) startTimestamp = timestamp;
+                    const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+                    const value = Math.floor(progress * (end - start) + start);
+                    element.textContent = value;
+                    if (progress < 1) {
+                        window.requestAnimationFrame(step);
+                    }
+                };
+                window.requestAnimationFrame(step);
+            };
+            
+            // Trigger stats animation when scrolled into view
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        statNumbers.forEach(stat => {
+                            const target = parseInt(stat.getAttribute('data-target'));
+                            animateValue(stat, 0, target, 2000);
+                        });
+                        observer.disconnect();
+                    }
+                });
+            }, { threshold: 0.5 });
+            
+            if (statNumbers.length > 0) {
+                observer.observe(statNumbers[0].parentElement.parentElement);
+            }
+
+            // Map marker interactions
+            const mapMarkers = document.querySelectorAll('.map-marker');
+            
+            mapMarkers.forEach(marker => {
+                marker.addEventListener('mouseenter', function() {
+                    const tooltip = this.querySelector('div:nth-child(2)');
+                    if (tooltip) {
+                        tooltip.style.opacity = '1';
+                    }
+                });
+                
+                marker.addEventListener('mouseleave', function() {
+                    const tooltip = this.querySelector('div:nth-child(2)');
+                    if (tooltip) {
+                        tooltip.style.opacity = '0';
+                    }
+                });
+                
+                marker.addEventListener('click', function() {
+                    const city = this.getAttribute('data-city');
+                    alert(`Showing projects in ${city}. In a full implementation, this would filter projects by location.`);
+                });
+            });
+
+            // Add scroll progress indicator
+            const progressBar = document.createElement('div');
+            progressBar.className = 'progress-bar fixed top-0 left-0 z-50';
+            document.body.appendChild(progressBar);
+            
+            window.addEventListener('scroll', () => {
+                const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+                const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+                const scrolled = (winScroll / height) * 100;
+                progressBar.style.width = scrolled + "%";
+            });
+
+            // GSAP animations for project cards
+            gsap.registerPlugin(ScrollTrigger);
+            
+            // Animate project cards on scroll
+            gsap.utils.toArray('.project-card').forEach((card, i) => {
+                gsap.from(card, {
+                    scrollTrigger: {
+                        trigger: card,
+                        start: "top 80%",
+                        toggleActions: "play none none none"
+                    },
+                    y: 50,
+                    opacity: 0,
+                    duration: 0.8,
+                    delay: i * 0.1,
+                    ease: "power2.out"
+                });
+            });
+
+            // Animate timeline items
+            gsap.utils.toArray('.project-timeline > div').forEach((item, i) => {
+                gsap.from(item, {
+                    scrollTrigger: {
+                        trigger: item,
+                        start: "top 80%",
+                        toggleActions: "play none none none"
+                    },
+                    y: 30,
+                    opacity: 0,
+                    duration: 0.8,
+                    delay: i * 0.2,
+                    ease: "power2.out"
+                });
+            });
+        });
+    </script>
+</body>
+</html>

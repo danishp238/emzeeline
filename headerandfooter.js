@@ -9,15 +9,15 @@ const header =
                     </a>
                         
                     </div>
-                    <a href="index.html" class="ml-3 text-2xl font-bold text-gray-900">Emzeeline<span class="text-orange-500">Contractors</span></a>
+                    <a href="index.html" class="ml-3 text-2xl font-bold text-gray-900">Emzeeline</a>
                 </div>
                 
                 <div class="hidden lg:flex items-center space-x-8">
                     <a href="about-us.html" class="text-gray-700 hover:text-blue-900 font-medium transition">About</a>
-                    <a href="about-us.html" class="text-gray-700 hover:text-blue-900 font-medium transition">Our Mission</a>
+                    <a href="mission&vision.html" class="text-gray-700 hover:text-blue-900 font-medium transition">Our Mission</a>
                     <a href="team.html" class="text-gray-700 hover:text-blue-900 font-medium transition">Meet the Team</a>
-                    <a href="#" class="text-gray-700 hover:text-blue-900 font-medium transition">Projects</a>
-                    <a href="#" class="text-gray-700 hover:text-blue-900 font-medium transition">Contact</a>
+                    <a href="projects.html" class="text-gray-700 hover:text-blue-900 font-medium transition">Projects</a>
+                    <a href="contact.html" class="text-gray-700 hover:text-blue-900 font-medium transition">Contact</a>
                     <a href="#" class="bg-gradient-to-r from-blue-900 to-blue-700 text-white px-6 py-2 rounded-full font-medium hover:shadow-lg transition">Get Quote</a>
                 </div>
                 
@@ -29,11 +29,12 @@ const header =
             <!-- Mobile Menu -->
             <div id="mobile-menu" class="hidden lg:hidden mt-4 pb-4 border-t pt-4">
                 <div class="flex flex-col space-y-4">
-                    <a href="#" class="text-gray-700 hover:text-blue-900 font-medium">Home</a>
-                    <a href="#" class="text-blue-900 font-bold">About</a>
-                    <a href="#" class="text-gray-700 hover:text-blue-900 font-medium">Services</a>
-                    <a href="#" class="text-gray-700 hover:text-blue-900 font-medium">Projects</a>
-                    <a href="#" class="text-gray-700 hover:text-blue-900 font-medium">Contact</a>
+                    <a href="index.html" class="text-gray-700 hover:text-blue-900 font-medium">Home</a>
+                    <a href="about-us.html" class="text-blue-900 font-bold">About</a>
+                    <a href="mission&vision.html" class="text-gray-700 hover:text-blue-900 font-medium">Our Mission</a>
+                    <a href="projects.html" class="text-gray-700 hover:text-blue-900 font-medium">Projects</a>
+                    <a href="contact.html" class="text-gray-700 hover:text-blue-900 font-medium">Contact</a>
+                    <a href="team.html" class="text-gray-700 hover:text-blue-900 font-medium">Meet the Team</a>
                     <a href="#" class="bg-gradient-to-r from-blue-900 to-blue-700 text-white px-6 py-2 rounded-full font-medium text-center">Get Quote</a>
                 </div>
             </div>
@@ -55,9 +56,6 @@ const footer = `
     <a href="#"
        class="text-2xl md:text-xl lg:text-2xl font-heading font-bold text-white leading-tight break-words">
         Emzeeline
-        <span class="block sm:inline text-secondary">
-            Contractors
-        </span>
     </a>
 </div>
 

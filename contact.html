@@ -3,710 +3,1044 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Contact Us | Your Company</title>
+    <title>Contact Us | Emzeeline Contractors | Professional Construction Services</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.4/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.4/ScrollTrigger.min.js"></script>
+    <link rel="stylesheet" href="styles/base.css">
+    
     <script>
-        (function(){
-            emailjs.init("YOUR_PUBLIC_KEY"); // You'll need to get this from EmailJS
-        })();
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary': '#0E4A8B',
+                        'primary-light': '#1A5CA3',
+                        'secondary': '#FFA41B',
+                        'accent': '#2E8B57',
+                        'dark': '#1A1A1A',
+                        'light': '#F8F9FA',
+                        'gray-bg': '#F5F7FA'
+                    },
+                    fontFamily: {
+                        'sans': ['Inter', 'sans-serif'],
+                        'heading': ['Montserrat', 'sans-serif']
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 3s infinite',
+                    }
+                }
+            }
+        }
     </script>
+    
     <style>
-        /* contact.css - Premium Contact Page Styles */
-
-        :root {
-            --primary-blue: #0E4A8B;
-            --primary-light: #1A5CA3;
-            --accent-orange: #FFA41B;
-            --accent-teal: #2E8B57;
-            --dark-gray: #1a1a1a;
-            --light-gray: #f8fafc;
-            --premium-gold: #D4AF37;
+        /* Contact Page Specific Styles */
+        .hero-contact {
+            background: linear-gradient(rgba(14, 74, 139, 0.95), rgba(14, 74, 139, 0.98)),
+                        url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
         }
-
-        /* Premium Background Animation */
-        .contact-hero {
-            position: relative;
-            overflow: hidden;
-            background: linear-gradient(135deg, #0A3A6B 0%, #0E4A8B 50%, #1A5CA3 100%);
-            min-height: 60vh;
-            display: flex;
-            align-items: center;
-        }
-
-        .floating-shapes {
-            position: absolute;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-        }
-
-        .shape {
-            position: absolute;
-            border-radius: 50%;
-            background: rgba(255, 255, 255, 0.1);
-            animation: floatShape 20s infinite linear;
-        }
-
-        .shape:nth-child(1) {
-            width: 300px;
-            height: 300px;
-            top: -150px;
-            right: -100px;
-            animation-delay: 0s;
-        }
-
-        .shape:nth-child(2) {
-            width: 200px;
-            height: 200px;
-            bottom: -80px;
-            left: 10%;
-            animation-delay: -5s;
-            background: rgba(255, 164, 27, 0.15);
-        }
-
-        .shape:nth-child(3) {
-            width: 150px;
-            height: 150px;
-            top: 40%;
-            right: 20%;
-            animation-delay: -10s;
-            background: rgba(46, 139, 87, 0.15);
-        }
-
-        @keyframes floatShape {
-            0%, 100% {
-                transform: translate(0, 0) rotate(0deg);
-            }
-            33% {
-                transform: translate(30px, 50px) rotate(120deg);
-            }
-            66% {
-                transform: translate(-20px, 30px) rotate(240deg);
-            }
-        }
-
-        /* Premium Contact Card */
-        .contact-container {
-            position: relative;
-            z-index: 10;
-            background: white;
-            border-radius: 30px;
-            overflow: hidden;
-            box-shadow: 0 40px 80px rgba(14, 74, 139, 0.15), 
-                        0 20px 40px rgba(0, 0, 0, 0.08);
-            transform-style: preserve-3d;
-            perspective: 1000px;
-        }
-
+        
+        /* Interactive Contact Card */
         .contact-card {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            min-height: 600px;
-        }
-
-        @media (max-width: 992px) {
-            .contact-card {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        /* Information Panel */
-        .info-panel {
-            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--primary-light) 100%);
-            padding: 4rem;
-            color: white;
+            background: white;
+            border-radius: 24px;
+            box-shadow: 0 20px 40px rgba(14, 74, 139, 0.1), 0 10px 20px rgba(0, 0, 0, 0.05);
             position: relative;
             overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
         }
-
-        .info-panel::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%23000000' fill-opacity='0.05' fill-rule='evenodd'/%3E%3C/svg%3E");
-            opacity: 0.1;
-        }
-
-        .contact-info-item {
-            display: flex;
-            align-items: center;
-            margin-bottom: 2.5rem;
-            position: relative;
-            padding-left: 60px;
-            min-height: 60px;
-        }
-
-        .contact-info-item i {
-            position: absolute;
-            left: 0;
-            width: 50px;
-            height: 50px;
-            background: rgba(255, 255, 255, 0.15);
-            border-radius: 15px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.5rem;
-            transition: all 0.3s ease;
-        }
-
-        .contact-info-item:hover i {
-            background: rgba(255, 255, 255, 0.25);
+        
+        .contact-card:hover {
             transform: translateY(-5px);
+            box-shadow: 0 25px 50px rgba(14, 74, 139, 0.15), 0 15px 30px rgba(0, 0, 0, 0.08);
         }
-
-        .contact-info-item h4 {
-            font-size: 1.2rem;
-            margin-bottom: 0.5rem;
-            font-weight: 600;
-        }
-
-        .contact-info-item p {
-            opacity: 0.9;
-            font-size: 1rem;
-            line-height: 1.5;
-        }
-
-        .social-links {
-            display: flex;
-            gap: 1rem;
-            margin-top: 3rem;
-        }
-
-        .social-link {
-            width: 50px;
-            height: 50px;
-            border-radius: 15px;
-            background: rgba(255, 255, 255, 0.15);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
-            text-decoration: none;
-            transition: all 0.3s ease;
-            font-size: 1.2rem;
-        }
-
-        .social-link:hover {
-            background: rgba(255, 255, 255, 0.25);
-            transform: translateY(-5px) scale(1.1);
-        }
-
-        /* Form Panel */
-        .form-panel {
-            padding: 4rem;
-            background: white;
-        }
-
-        .form-header {
-            margin-bottom: 2.5rem;
-        }
-
-        .form-header h2 {
-            font-size: 2.5rem;
-            font-weight: 800;
-            background: linear-gradient(90deg, var(--primary-blue), var(--accent-orange));
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-            margin-bottom: 1rem;
-        }
-
-        .form-header p {
-            color: #666;
-            font-size: 1.1rem;
-            line-height: 1.6;
-        }
-
-        /* Premium Form Styles */
-        .form-group {
-            position: relative;
-            margin-bottom: 2rem;
-        }
-
-        .form-label {
-            position: absolute;
-            top: 18px;
-            left: 20px;
-            color: #999;
-            font-size: 1rem;
-            font-weight: 500;
-            transition: all 0.3s ease;
-            pointer-events: none;
-            background: white;
-            padding: 0 10px;
-        }
-
-        .form-input {
-            width: 100%;
-            padding: 20px;
-            font-size: 1rem;
-            border: 2px solid #e5e7eb;
-            border-radius: 15px;
-            background: white;
-            transition: all 0.3s ease;
-            font-family: 'Inter', sans-serif;
-        }
-
-        .form-input:focus {
-            outline: none;
-            border-color: var(--primary-blue);
-            box-shadow: 0 0 0 4px rgba(14, 74, 139, 0.1);
-        }
-
-        .form-input:focus + .form-label,
-        .form-input:not(:placeholder-shown) + .form-label {
-            top: -10px;
-            font-size: 0.85rem;
-            color: var(--primary-blue);
-            font-weight: 600;
-        }
-
-        .form-input::placeholder {
-            color: transparent;
-        }
-
-        textarea.form-input {
-            min-height: 150px;
-            resize: vertical;
-        }
-
-        /* Premium Submit Button */
-        .submit-btn {
-            width: 100%;
-            padding: 20px;
-            background: linear-gradient(90deg, var(--primary-blue), var(--primary-light));
-            color: white;
-            border: none;
-            border-radius: 15px;
-            font-size: 1.1rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.4s ease;
-            position: relative;
-            overflow: hidden;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-        }
-
-        .submit-btn:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 15px 30px rgba(14, 74, 139, 0.2);
-        }
-
-        .submit-btn:active {
-            transform: translateY(-1px);
-        }
-
-        .submit-btn i {
-            transition: transform 0.3s ease;
-        }
-
-        .submit-btn:hover i {
-            transform: translateX(5px);
-        }
-
-        .submit-btn::after {
+        
+        .contact-card::before {
             content: '';
             position: absolute;
             top: 0;
-            left: -100%;
+            left: 0;
             width: 100%;
-            height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
-            transition: left 0.5s ease;
+            height: 5px;
+            background: linear-gradient(90deg, #0E4A8B, #FFA41B);
         }
-
-        .submit-btn:hover::after {
-            left: 100%;
-        }
-
-        /* Success Message */
-        .success-message {
-            position: fixed;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%) scale(0);
-            background: white;
-            padding: 3rem;
-            border-radius: 20px;
-            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.2);
-            text-align: center;
-            z-index: 1000;
-            opacity: 0;
-            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-        }
-
-        .success-message.active {
-            opacity: 1;
-            transform: translate(-50%, -50%) scale(1);
-        }
-
-        .success-icon {
-            width: 80px;
-            height: 80px;
-            background: linear-gradient(135deg, #2E8B57, #4CAF50);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin: 0 auto 1.5rem;
-            font-size: 2.5rem;
-            color: white;
-        }
-
-        /* Map Container */
+        
+        /* Interactive Map Container */
         .map-container {
-            margin-top: 6rem;
+            position: relative;
             border-radius: 20px;
             overflow: hidden;
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
-            position: relative;
+            box-shadow: 0 15px 35px rgba(14, 74, 139, 0.1);
         }
-
+        
         .map-overlay {
             position: absolute;
             bottom: 0;
             left: 0;
-            width: 100%;
+            right: 0;
             background: linear-gradient(to top, rgba(14, 74, 139, 0.9), transparent);
             padding: 2rem;
             color: white;
-            z-index: 2;
         }
-
-        /* Responsive Design */
-        @media (max-width: 768px) {
-            .contact-hero {
-                min-height: 40vh;
-            }
-            
-            .contact-card {
-                min-height: auto;
-            }
-            
-            .info-panel, .form-panel {
-                padding: 2rem;
-            }
-            
-            .form-header h2 {
-                font-size: 2rem;
-            }
+        
+        /* Contact Info Cards */
+        .info-card {
+            background: linear-gradient(135deg, #0E4A8B 0%, #1A5CA3 100%);
+            color: white;
+            border-radius: 20px;
+            padding: 2rem;
+            transition: all 0.3s ease;
+            height: 100%;
         }
-
-        /* Loading Animation */
-        .loading {
-            display: none;
+        
+        .info-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(14, 74, 139, 0.2);
         }
-
-        .loading.active {
-            display: block;
-            width: 20px;
-            height: 20px;
-            border: 3px solid rgba(255, 255, 255, 0.3);
-            border-radius: 50%;
-            border-top-color: white;
-            animation: spin 1s ease-in-out infinite;
+        
+        .info-card.secondary {
+            background: linear-gradient(135deg, #FFA41B 0%, #FF8C00 100%);
         }
-
-        @keyframes spin {
-            to { transform: rotate(360deg); }
+        
+        .info-card.accent {
+            background: linear-gradient(135deg, #2E8B57 0%, #3CB371 100%);
         }
-
-        /* Premium Divider */
-        .premium-divider {
-            height: 3px;
-            width: 80px;
-            background: linear-gradient(90deg, var(--primary-blue), var(--accent-orange));
-            margin: 2rem 0;
+        
+        /* Interactive Form Elements */
+        .form-group {
+            position: relative;
+            margin-bottom: 2rem;
+        }
+        
+        .form-input {
+            width: 100%;
+            padding: 1.2rem 1.5rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background: white;
+        }
+        
+        .form-input:focus {
+            outline: none;
+            border-color: #0E4A8B;
+            box-shadow: 0 0 0 3px rgba(14, 74, 139, 0.1);
+        }
+        
+        .form-label {
+            position: absolute;
+            top: 1.2rem;
+            left: 1.5rem;
+            color: #64748b;
+            transition: all 0.3s ease;
+            pointer-events: none;
+            background: white;
+            padding: 0 0.5rem;
+        }
+        
+        .form-input:focus + .form-label,
+        .form-input:not(:placeholder-shown) + .form-label {
+            top: -0.6rem;
+            font-size: 0.85rem;
+            color: #0E4A8B;
+            font-weight: 600;
+        }
+        
+        /* Social Links Animation */
+        .social-link {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            background: #f1f5f9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+        
+        .social-link:hover {
+            transform: translateY(-3px);
+        }
+        
+        .social-link.facebook:hover {
+            background: #1877f2;
+            color: white;
+        }
+        
+        .social-link.twitter:hover {
+            background: #1da1f2;
+            color: white;
+        }
+        
+        .social-link.instagram:hover {
+            background: linear-gradient(45deg, #405de6, #5851db, #833ab4, #c13584, #e1306c, #fd1d1d);
+            color: white;
+        }
+        
+        .social-link.linkedin:hover {
+            background: #0077b5;
+            color: white;
+        }
+        
+        /* Success Message Animation */
+        .success-message {
+            position: fixed;
+            top: 100px;
+            right: 20px;
+            background: linear-gradient(135deg, #2E8B57 0%, #3CB371 100%);
+            color: white;
+            padding: 1.5rem 2rem;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(46, 139, 87, 0.2);
+            z-index: 1000;
+            transform: translateX(400px);
+            transition: transform 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+        
+        .success-message.show {
+            transform: translateX(0);
+        }
+        
+        /* Interactive Progress Bar */
+        .form-progress {
+            height: 6px;
+            background: #e2e8f0;
             border-radius: 3px;
+            margin-bottom: 2rem;
+            overflow: hidden;
+        }
+        
+        .form-progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #0E4A8B, #FFA41B);
+            width: 0%;
+            transition: width 0.5s ease;
+            border-radius: 3px;
+        }
+        
+        /* Floating Animation for Elements */
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+        
+        .floating {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        /* Interactive Contact Method Selector */
+        .contact-method {
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .contact-method:hover {
+            border-color: #0E4A8B;
+            background: #f8fafc;
+        }
+        
+        .contact-method.active {
+            border-color: #0E4A8B;
+            background: linear-gradient(to right, rgba(14, 74, 139, 0.05), transparent);
+            box-shadow: 0 5px 15px rgba(14, 74, 139, 0.1);
+        }
+        
+        /* Responsive Adjustments */
+        @media (max-width: 768px) {
+            .contact-card {
+                margin: 0 1rem;
+            }
+            
+            .success-message {
+                left: 20px;
+                right: 20px;
+                transform: translateY(-200px);
+            }
+            
+            .success-message.show {
+                transform: translateY(0);
+            }
         }
     </style>
 </head>
-<body>
-    <!-- Header (Use your existing header from other pages) -->
-    <header class="bg-white shadow-sm py-4">
-        <div class="container mx-auto px-6">
-            <!-- Your existing navigation -->
-        </div>
-    </header>
+<body class="font-sans text-dark bg-gray-bg">
+    <!-- Header -->
+    <header id="header"></header>
 
     <!-- Hero Section -->
-    <section class="contact-hero">
-        <div class="floating-shapes">
-            <div class="shape"></div>
-            <div class="shape"></div>
-            <div class="shape"></div>
-        </div>
-        <div class="container mx-auto px-6">
+    <section class="hero-contact min-h-[60vh] flex items-center pt-20">
+        <div class="container mx-auto px-4 lg:px-8">
             <div class="max-w-4xl mx-auto text-center text-white">
-                <h1 class="text-5xl font-bold mb-6">Get in Touch</h1>
-                <p class="text-xl opacity-90">We're here to help. Reach out to us for any inquiries, partnerships, or just to say hello.</p>
+                <h1 class="text-4xl md:text-5xl lg:text-6xl font-heading font-bold mb-6 leading-tight">
+                    Let's Build <span class="text-secondary">Together</span>
+                </h1>
+                <p class="text-xl md:text-2xl text-gray-200 mb-8">
+                    Ready to start your construction project? Contact our team of experts for a consultation.
+                </p>
+                
+                <!-- Contact Stats -->
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mt-12">
+                    <div>
+                        <div class="text-3xl font-bold mb-2"><i class="fas fa-phone"></i></div>
+                        <div class="text-gray-300">24/7 Support</div>
+                    </div>
+                    <div>
+                        <div class="text-3xl font-bold mb-2"><i class="fas fa-clock"></i></div>
+                        <div class="text-gray-300">Quick Response</div>
+                    </div>
+                    <div>
+                        <div class="text-3xl font-bold mb-2"><i class="fas fa-check-circle"></i></div>
+                        <div class="text-gray-300">Free Consultation</div>
+                    </div>
+                    <div>
+                        <div class="text-3xl font-bold mb-2"><i class="fas fa-calendar-check"></i></div>
+                        <div class="text-gray-300">Flexible Scheduling</div>
+                    </div>
+                </div>
             </div>
         </div>
     </section>
 
-    <!-- Main Contact Section -->
-    <section class="section-spacing">
-        <div class="container mx-auto px-6">
-            <div class="max-w-6xl mx-auto">
-                <!-- Contact Card -->
-                <div class="contact-container">
-                    <div class="contact-card">
-                        <!-- Left Panel - Information -->
-                        <div class="info-panel">
-                            <h2 class="text-3xl font-bold mb-8">Contact Information</h2>
-                            <div class="premium-divider"></div>
-                            
-                            <div class="contact-info-item">
-                                <i class="fas fa-map-marker-alt"></i>
-                                <div>
-                                    <h4>Our Headquarters</h4>
-                                    <p>123 Business Avenue, Suite 100<br>
-                                    San Francisco, CA 94107</p>
-                                </div>
+    <!-- Contact Methods -->
+    <section class="section-padding">
+        <div class="container mx-auto px-4 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-4xl font-heading font-bold mb-6">Choose Your <span class="text-primary">Contact Method</span></h2>
+                <p class="text-gray-700 text-lg">
+                    Select the most convenient way to get in touch with our construction experts.
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
+                <div class="contact-method" data-method="call">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 rounded-full bg-primary flex items-center justify-center mr-4">
+                            <i class="fas fa-phone text-white text-xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold">Call Us</h3>
+                    </div>
+                    <p class="text-gray-600 mb-4">Speak directly with our project managers for immediate assistance.</p>
+                    <div class="text-primary font-bold">(555) 123-4567</div>
+                </div>
+                
+                <div class="contact-method active" data-method="form">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 rounded-full bg-primary flex items-center justify-center mr-4">
+                            <i class="fas fa-envelope text-white text-xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold">Email Us</h3>
+                    </div>
+                    <p class="text-gray-600 mb-4">Send us a detailed message about your project requirements.</p>
+                    <div class="text-primary font-bold">info@emzeelinecontractors.com</div>
+                </div>
+                
+                <div class="contact-method" data-method="visit">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 rounded-full bg-primary flex items-center justify-center mr-4">
+                            <i class="fas fa-map-marker-alt text-white text-xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold">Visit Our Office</h3>
+                    </div>
+                    <p class="text-gray-600 mb-4">Schedule an in-person meeting at our headquarters.</p>
+                    <div class="text-primary font-bold">123 Construction Ave, Building City</div>
+                </div>
+            </div>
+            
+            <!-- Progress Indicator -->
+            <div class="form-progress max-w-2xl mx-auto mb-12">
+                <div class="form-progress-bar" id="form-progress"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Form & Info -->
+    <section class="section-padding bg-white">
+        <div class="container mx-auto px-4 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <!-- Contact Form -->
+                <div class="contact-card p-8" id="contact-form-container">
+                    <h2 class="text-3xl font-heading font-bold mb-2">Send Us a <span class="text-primary">Message</span></h2>
+                    <p class="text-gray-600 mb-8">
+                        Fill out the form below and our team will get back to you within 24 hours.
+                    </p>
+                    
+                    <form id="contactForm">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                            <div class="form-group">
+                                <input type="text" id="first-name" class="form-input" placeholder=" " required>
+                                <label for="first-name" class="form-label">First Name</label>
                             </div>
                             
-                            <div class="contact-info-item">
-                                <i class="fas fa-phone"></i>
-                                <div>
-                                    <h4>Phone Number</h4>
-                                    <p>+1 (555) 123-4567<br>
-                                    Mon-Fri, 9am-6pm PST</p>
-                                </div>
-                            </div>
-                            
-                            <div class="contact-info-item">
-                                <i class="fas fa-envelope"></i>
-                                <div>
-                                    <h4>Email Address</h4>
-                                    <p>hello@yourcompany.com<br>
-                                    support@yourcompany.com</p>
-                                </div>
-                            </div>
-                            
-                            <div class="contact-info-item">
-                                <i class="fas fa-clock"></i>
-                                <div>
-                                    <h4>Business Hours</h4>
-                                    <p>Monday - Friday: 9:00 - 18:00<br>
-                                    Saturday: 10:00 - 16:00</p>
-                                </div>
-                            </div>
-                            
-                            <div class="social-links">
-                                <a href="#" class="social-link">
-                                    <i class="fab fa-twitter"></i>
-                                </a>
-                                <a href="#" class="social-link">
-                                    <i class="fab fa-linkedin-in"></i>
-                                </a>
-                                <a href="#" class="social-link">
-                                    <i class="fab fa-facebook-f"></i>
-                                </a>
-                                <a href="#" class="social-link">
-                                    <i class="fab fa-instagram"></i>
-                                </a>
+                            <div class="form-group">
+                                <input type="text" id="last-name" class="form-input" placeholder=" " required>
+                                <label for="last-name" class="form-label">Last Name</label>
                             </div>
                         </div>
                         
-                        <!-- Right Panel - Form -->
-                        <div class="form-panel">
-                            <div class="form-header">
-                                <h2>Send Us a Message</h2>
-                                <p>Fill out the form below and we'll get back to you within 24 hours.</p>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                            <div class="form-group">
+                                <input type="email" id="email" class="form-input" placeholder=" " required>
+                                <label for="email" class="form-label">Email Address</label>
                             </div>
                             
-                            <form id="contactForm">
-                                <div class="form-group">
-                                    <input type="text" id="name" class="form-input" placeholder="Your Name" required>
-                                    <label for="name" class="form-label">Full Name</label>
-                                </div>
-                                
-                                <div class="form-group">
-                                    <input type="email" id="email" class="form-input" placeholder="Your Email" required>
-                                    <label for="email" class="form-label">Email Address</label>
-                                </div>
-                                
-                                <div class="form-group">
-                                    <input type="text" id="phone" class="form-input" placeholder="Your Phone">
-                                    <label for="phone" class="form-label">Phone Number (Optional)</label>
-                                </div>
-                                
-                                <div class="form-group">
-                                    <select id="subject" class="form-input" required>
-                                        <option value="" disabled selected></option>
-                                        <option value="general">General Inquiry</option>
-                                        <option value="support">Technical Support</option>
-                                        <option value="sales">Sales Question</option>
-                                        <option value="partnership">Partnership Opportunity</option>
-                                        <option value="feedback">Feedback & Suggestions</option>
-                                    </select>
-                                    <label for="subject" class="form-label">Subject</label>
-                                </div>
-                                
-                                <div class="form-group">
-                                    <textarea id="message" class="form-input" placeholder="Your Message" required></textarea>
-                                    <label for="message" class="form-label">Message</label>
-                                </div>
-                                
-                                <button type="submit" class="submit-btn" id="submitBtn">
-                                    <span>Send Message</span>
-                                    <i class="fas fa-paper-plane"></i>
-                                    <div class="loading"></div>
-                                </button>
-                            </form>
-                        </div>
-                    </div>
-                </div>
-                
-                <!-- Interactive Map -->
-                <div class="map-container">
-                    <div style="width: 100%; height: 400px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); position: relative;">
-                        <!-- You can embed Google Maps here -->
-                        <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; color: white; font-size: 1.2rem;">
-                            <div class="text-center">
-                                <i class="fas fa-map-marker-alt text-4xl mb-4"></i>
-                                <p>Interactive Map Location</p>
-                                <p class="text-sm opacity-75 mt-2">(Embed Google Maps API here)</p>
+                            <div class="form-group">
+                                <input type="tel" id="phone" class="form-input" placeholder=" ">
+                                <label for="phone" class="form-label">Phone Number</label>
                             </div>
                         </div>
+                        
+                        <div class="form-group mb-6">
+                            <select id="project-type" class="form-input" required>
+                                <option value="" disabled selected>Select Project Type</option>
+                                <option value="residential">Residential Construction</option>
+                                <option value="commercial">Commercial Construction</option>
+                                <option value="industrial">Industrial Construction</option>
+                                <option value="renovation">Renovation & Remodeling</option>
+                                <option value="other">Other</option>
+                            </select>
+                            <label for="project-type" class="form-label">Project Type</label>
+                        </div>
+                        
+                        <div class="form-group mb-6">
+                            <select id="budget-range" class="form-input" required>
+                                <option value="" disabled selected>Select Budget Range</option>
+                                <option value="under-100k">Under $100,000</option>
+                                <option value="100k-500k">$100,000 - $500,000</option>
+                                <option value="500k-1m">$500,000 - $1 Million</option>
+                                <option value="over-1m">Over $1 Million</option>
+                                <option value="unsure">Not Sure Yet</option>
+                            </select>
+                            <label for="budget-range" class="form-label">Budget Range</label>
+                        </div>
+                        
+                        <div class="form-group mb-6">
+                            <textarea id="message" class="form-input" rows="5" placeholder=" " required></textarea>
+                            <label for="message" class="form-label">Project Details & Requirements</label>
+                        </div>
+                        
+                        <div class="form-group mb-6">
+                            <label class="flex items-center">
+                                <input type="checkbox" id="newsletter" class="mr-3 w-5 h-5">
+                                <span class="text-gray-700">Subscribe to our newsletter for construction tips and updates</span>
+                            </label>
+                        </div>
+                        
+                        <button type="submit" id="submit-btn" class="w-full bg-primary text-white py-4 rounded-lg font-bold hover:bg-primary-light transition flex items-center justify-center">
+                            <span id="submit-text">Send Message</span>
+                            <i class="fas fa-paper-plane ml-3"></i>
+                        </button>
+                    </form>
+                </div>
+                
+                <!-- Contact Info & Map -->
+                <div class="space-y-8">
+                    <!-- Contact Info Cards -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="info-card">
+                            <div class="flex items-center mb-4">
+                                <div class="w-12 h-12 rounded-full bg-white/20 flex items-center justify-center mr-4">
+                                    <i class="fas fa-map-marker-alt text-white text-xl"></i>
+                                </div>
+                                <h3 class="text-xl font-bold">Our Office</h3>
+                            </div>
+                            <p class="text-white/90">
+                                123 Construction Avenue<br>
+                                Building City, BC 12345<br>
+                                United States
+                            </p>
+                        </div>
+                        
+                        <div class="info-card secondary">
+                            <div class="flex items-center mb-4">
+                                <div class="w-12 h-12 rounded-full bg-white/20 flex items-center justify-center mr-4">
+                                    <i class="fas fa-phone text-white text-xl"></i>
+                                </div>
+                                <h3 class="text-xl font-bold">Call Us</h3>
+                            </div>
+                            <p class="text-white/90 mb-2">
+                                Main: (555) 123-4567
+                            </p>
+                            <p class="text-white/90">
+                                Emergency: (555) 987-6543
+                            </p>
+                        </div>
                     </div>
-                    <div class="map-overlay">
-                        <h3 class="text-xl font-bold mb-2">Visit Our Office</h3>
-                        <p class="opacity-90">We're located in the heart of the business district with ample parking and easy access to public transportation.</p>
+                    
+                    <!-- Interactive Map -->
+                    <div class="map-container h-96">
+                        <div class="w-full h-full bg-gradient-to-br from-blue-50 to-gray-100 flex items-center justify-center">
+                            <!-- Map visualization with interactive markers -->
+                            <div class="relative w-full h-full">
+                                <!-- Office location marker -->
+                                <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 map-marker" data-location="main-office">
+                                    <div class="w-10 h-10 bg-primary rounded-full border-4 border-white shadow-lg flex items-center justify-center cursor-pointer hover:scale-125 transition">
+                                        <i class="fas fa-building text-white"></i>
+                                    </div>
+                                    <div class="absolute top-full left-1/2 transform -translate-x-1/2 mt-3 bg-white px-4 py-2 rounded-lg shadow-xl whitespace-nowrap opacity-0 transition-opacity pointer-events-none">
+                                        <div class="font-bold text-primary">Emzeeline Headquarters</div>
+                                        <div class="text-sm text-gray-600">123 Construction Ave</div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Construction site markers -->
+                                <div class="absolute top-1/3 left-1/4 map-marker" data-location="site-a">
+                                    <div class="w-8 h-8 bg-secondary rounded-full border-3 border-white shadow-lg cursor-pointer hover:scale-125 transition"></div>
+                                </div>
+                                
+                                <div class="absolute bottom-1/3 right-1/4 map-marker" data-location="site-b">
+                                    <div class="w-8 h-8 bg-accent rounded-full border-3 border-white shadow-lg cursor-pointer hover:scale-125 transition"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="map-overlay">
+                            <h3 class="text-xl font-bold mb-2">Visit Our Headquarters</h3>
+                            <p>Open Monday-Friday, 8:00 AM - 6:00 PM</p>
+                            <button id="get-directions" class="mt-4 bg-white text-primary px-4 py-2 rounded-lg font-medium hover:bg-gray-100 transition">
+                                <i class="fas fa-directions mr-2"></i> Get Directions
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Business Hours -->
+                    <div class="contact-card p-6">
+                        <h3 class="text-xl font-bold mb-4 flex items-center">
+                            <i class="fas fa-clock text-primary mr-3"></i>
+                            Business Hours
+                        </h3>
+                        <div class="space-y-3">
+                            <div class="flex justify-between items-center pb-3 border-b border-gray-100">
+                                <span class="text-gray-700">Monday - Friday</span>
+                                <span class="font-medium">8:00 AM - 6:00 PM</span>
+                            </div>
+                            <div class="flex justify-between items-center pb-3 border-b border-gray-100">
+                                <span class="text-gray-700">Saturday</span>
+                                <span class="font-medium">9:00 AM - 2:00 PM</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-gray-700">Sunday</span>
+                                <span class="font-medium text-secondary">Emergency Only</span>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Success Message Modal -->
-    <div id="successMessage" class="success-message">
-        <div class="success-icon">
-            <i class="fas fa-check"></i>
+    <!-- Team Contact -->
+    <section class="section-padding bg-gray-bg">
+        <div class="container mx-auto px-4 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-4xl font-heading font-bold mb-6">Meet Our <span class="text-primary">Leadership Team</span></h2>
+                <p class="text-gray-700 text-lg">
+                    Contact our experienced leadership team directly for specialized inquiries.
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Team Member 1 -->
+                <div class="contact-card p-6 text-center">
+                    <div class="w-24 h-24 rounded-full bg-gradient-to-r from-primary to-primary-light mx-auto mb-6 flex items-center justify-center text-white text-3xl font-bold">
+                        JD
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">John Davidson</h3>
+                    <p class="text-accent font-medium mb-4">CEO & Founder</p>
+                    <p class="text-gray-600 mb-6">
+                        Over 20 years of construction industry experience. Specializes in large-scale commercial projects.
+                    </p>
+                    <div class="space-y-2">
+                        <div class="flex items-center justify-center text-gray-700">
+                            <i class="fas fa-envelope text-primary mr-3"></i>
+                            john@emzeelinecontractors.com
+                        </div>
+                        <div class="flex items-center justify-center text-gray-700">
+                            <i class="fas fa-phone text-primary mr-3"></i>
+                            (555) 123-4567 ext. 101
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Team Member 2 -->
+                <div class="contact-card p-6 text-center">
+                    <div class="w-24 h-24 rounded-full bg-gradient-to-r from-accent to-green-600 mx-auto mb-6 flex items-center justify-center text-white text-3xl font-bold">
+                        SR
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Sarah Rodriguez</h3>
+                    <p class="text-accent font-medium mb-4">Project Director</p>
+                    <p class="text-gray-600 mb-6">
+                        15+ years in construction management. Expert in sustainable building practices.
+                    </p>
+                    <div class="space-y-2">
+                        <div class="flex items-center justify-center text-gray-700">
+                            <i class="fas fa-envelope text-primary mr-3"></i>
+                            sarah@emzeelinecontractors.com
+                        </div>
+                        <div class="flex items-center justify-center text-gray-700">
+                            <i class="fas fa-phone text-primary mr-3"></i>
+                            (555) 123-4567 ext. 102
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Team Member 3 -->
+                <div class="contact-card p-6 text-center">
+                    <div class="w-24 h-24 rounded-full bg-gradient-to-r from-secondary to-orange-500 mx-auto mb-6 flex items-center justify-center text-white text-3xl font-bold">
+                        MK
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Michael Kim</h3>
+                    <p class="text-accent font-medium mb-4">Operations Manager</p>
+                    <p class="text-gray-600 mb-6">
+                        Specializes in industrial construction and large-scale project coordination.
+                    </p>
+                    <div class="space-y-2">
+                        <div class="flex items-center justify-center text-gray-700">
+                            <i class="fas fa-envelope text-primary mr-3"></i>
+                            michael@emzeelinecontractors.com
+                        </div>
+                        <div class="flex items-center justify-center text-gray-700">
+                            <i class="fas fa-phone text-primary mr-3"></i>
+                            (555) 123-4567 ext. 103
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
-        <h3 class="text-2xl font-bold mb-2">Message Sent!</h3>
-        <p class="text-gray-600 mb-4">Thank you for contacting us. We'll get back to you within 24 hours.</p>
-        <button onclick="closeSuccessMessage()" class="px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition">
-            Close
-        </button>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="section-padding bg-white">
+        <div class="container mx-auto px-4 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-4xl font-heading font-bold mb-6">Frequently Asked <span class="text-primary">Questions</span></h2>
+                <p class="text-gray-700 text-lg">
+                    Quick answers to common questions about our construction services.
+                </p>
+            </div>
+            
+            <div class="max-w-3xl mx-auto">
+                <!-- FAQ Item 1 -->
+                <div class="faq-item mb-6 border-b border-gray-200 pb-6">
+                    <button class="faq-question w-full flex justify-between items-center text-left">
+                        <h3 class="text-xl font-bold text-gray-800">How long does a typical construction project take?</h3>
+                        <i class="fas fa-chevron-down text-primary transition-transform"></i>
+                    </button>
+                    <div class="faq-answer mt-4 text-gray-700 hidden">
+                        <p>Project timelines vary based on scope and complexity. A residential renovation may take 2-6 months, while commercial buildings can take 12-24 months. We provide detailed timelines during our initial consultation.</p>
+                    </div>
+                </div>
+                
+                <!-- FAQ Item 2 -->
+                <div class="faq-item mb-6 border-b border-gray-200 pb-6">
+                    <button class="faq-question w-full flex justify-between items-center text-left">
+                        <h3 class="text-xl font-bold text-gray-800">Do you offer free consultations?</h3>
+                        <i class="fas fa-chevron-down text-primary transition-transform"></i>
+                    </button>
+                    <div class="faq-answer mt-4 text-gray-700 hidden">
+                        <p>Yes! We offer complimentary initial consultations to discuss your project scope, budget, and timeline. This allows us to understand your needs and provide accurate estimates.</p>
+                    </div>
+                </div>
+                
+                <!-- FAQ Item 3 -->
+                <div class="faq-item mb-6 border-b border-gray-200 pb-6">
+                    <button class="faq-question w-full flex justify-between items-center text-left">
+                        <h3 class="text-xl font-bold text-gray-800">What areas do you service?</h3>
+                        <i class="fas fa-chevron-down text-primary transition-transform"></i>
+                    </button>
+                    <div class="faq-answer mt-4 text-gray-700 hidden">
+                        <p>We service the entire metropolitan area and surrounding regions. For large-scale projects, we also work nationally. Contact us to discuss your specific location requirements.</p>
+                    </div>
+                </div>
+                
+                <!-- FAQ Item 4 -->
+                <div class="faq-item mb-6">
+                    <button class="faq-question w-full flex justify-between items-center text-left">
+                        <h3 class="text-xl font-bold text-gray-800">How do you handle project changes or modifications?</h3>
+                        <i class="fas fa-chevron-down text-primary transition-transform"></i>
+                    </button>
+                    <div class="faq-answer mt-4 text-gray-700 hidden">
+                        <p>We have a formal change order process to ensure transparency. Any modifications are documented, priced, and approved before implementation, keeping you informed throughout the process.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Social & Newsletter -->
+    <section class="section-padding bg-gradient-to-r from-primary to-primary-light">
+        <div class="container mx-auto px-4 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h2 class="text-3xl font-heading font-bold text-white mb-6">Connect With Us</h2>
+                    <p class="text-blue-100 mb-8">
+                        Follow our latest projects, construction tips, and company updates on social media.
+                    </p>
+                    
+                    <div class="flex space-x-4">
+                        <a href="#" class="social-link facebook">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="social-link twitter">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="social-link instagram">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="social-link linkedin">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                        <a href="#" class="social-link">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="contact-card p-8">
+                    <h3 class="text-2xl font-bold mb-4">Subscribe to Our Newsletter</h3>
+                    <p class="text-gray-600 mb-6">
+                        Get monthly updates on construction trends, project showcases, and special offers.
+                    </p>
+                    
+                    <form id="newsletter-form">
+                        <div class="form-group mb-6">
+                            <input type="email" id="newsletter-email" class="form-input" placeholder=" " required>
+                            <label for="newsletter-email" class="form-label">Email Address</label>
+                        </div>
+                        
+                        <button type="submit" class="w-full bg-primary text-white py-3 rounded-lg font-bold hover:bg-primary-light transition">
+                            Subscribe Now
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="footer"></footer>
+
+    <!-- Success Message -->
+    <div id="success-message" class="success-message">
+        <div class="flex items-center">
+            <div class="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center mr-4">
+                <i class="fas fa-check text-white"></i>
+            </div>
+            <div>
+                <h4 class="font-bold">Message Sent Successfully!</h4>
+                <p class="text-sm opacity-90">We'll get back to you within 24 hours.</p>
+            </div>
+        </div>
     </div>
 
-    <!-- Footer (Use your existing footer) -->
-    <footer class="footer-section">
-        <!-- Your existing footer -->
-    </footer>
-
+    <!-- Scripts -->
+    <script src="headerandfooter.js"></script>
+    <script src="mobile-menu.js"></script>
     <script>
-        // Form Validation and Submission
-        document.getElementById('contactForm').addEventListener('submit', async function(e) {
-            e.preventDefault();
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize GSAP
+            gsap.registerPlugin(ScrollTrigger);
             
-            const submitBtn = document.getElementById('submitBtn');
-            const loading = submitBtn.querySelector('.loading');
-            const btnText = submitBtn.querySelector('span');
-            
-            // Show loading
-            submitBtn.disabled = true;
-            btnText.textContent = 'Sending...';
-            loading.classList.add('active');
-            
-            // Simulate API call (Replace with actual EmailJS or backend integration)
-            setTimeout(() => {
-                // Hide loading
-                submitBtn.disabled = false;
-                btnText.textContent = 'Send Message';
-                loading.classList.remove('active');
-                
-                // Show success message
-                document.getElementById('successMessage').classList.add('active');
-                
-                // Reset form
-                document.getElementById('contactForm').reset();
-                
-                // Add floating particles effect
-                createConfetti();
-            }, 2000);
-        });
-        
-        // Form input animations
-        const formInputs = document.querySelectorAll('.form-input');
-        formInputs.forEach(input => {
-            input.addEventListener('focus', function() {
-                this.parentElement.classList.add('focused');
+            // Animate hero elements
+            gsap.from('h1', {
+                duration: 1,
+                y: 50,
+                opacity: 0,
+                ease: "power2.out"
             });
             
-            input.addEventListener('blur', function() {
-                if (!this.value) {
-                    this.parentElement.classList.remove('focused');
-                }
+            gsap.from('.text-xl', {
+                duration: 1,
+                y: 30,
+                opacity: 0,
+                delay: 0.2,
+                ease: "power2.out"
             });
-        });
-        
-        // Select element styling
-        const selectElement = document.getElementById('subject');
-        selectElement.addEventListener('change', function() {
-            if (this.value) {
-                this.style.color = '#1a1a1a';
-            }
-        });
-        
-        // Success message functions
-        function closeSuccessMessage() {
-            document.getElementById('successMessage').classList.remove('active');
-        }
-        
-        // Confetti effect
-        function createConfetti() {
-            const colors = ['#0E4A8B', '#FFA41B', '#2E8B57', '#1A5CA3'];
             
-            for (let i = 0; i < 50; i++) {
-                const confetti = document.createElement('div');
-                confetti.style.position = 'fixed';
-                confetti.style.width = '10px';
-                confetti.style.height = '10px';
-                confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
-                confetti.style.borderRadius = '50%';
-                confetti.style.left = Math.random() * 100 + 'vw';
-                confetti.style.top = '-20px';
-                confetti.style.zIndex = '9999';
-                confetti.style.pointerEvents = 'none';
-                
-                document.body.appendChild(confetti);
-                
-                // Animation
-                const animation = confetti.animate([
-                    { transform: 'translateY(0) rotate(0deg)', opacity: 1 },
-                    { transform: `translateY(${window.innerHeight + 100}px) rotate(${Math.random() * 360}deg)`, opacity: 0 }
-                ], {
-                    duration: 2000 + Math.random() * 2000,
-                    easing: 'cubic-bezier(0.215, 0.610, 0.355, 1)'
+            // Contact method selector
+            const contactMethods = document.querySelectorAll('.contact-method');
+            contactMethods.forEach(method => {
+                method.addEventListener('click', function() {
+                    contactMethods.forEach(m => m.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    const methodType = this.getAttribute('data-method');
+                    
+                    // Animate the selection
+                    gsap.from(this, {
+                        duration: 0.3,
+                        scale: 0.95,
+                        ease: "back.out(1.7)"
+                    });
+                    
+                    // Update form progress based on selection
+                    if (methodType === 'form') {
+                        gsap.to('#form-progress', {
+                            duration: 0.5,
+                            width: '100%'
+                        });
+                    } else {
+                        gsap.to('#form-progress', {
+                            duration: 0.5,
+                            width: '33%'
+                        });
+                    }
+                });
+            });
+            
+            // Form progress tracking
+            const formInputs = document.querySelectorAll('#contactForm input, #contactForm select, #contactForm textarea');
+            const progressBar = document.getElementById('form-progress');
+            
+            function updateProgress() {
+                let filledCount = 0;
+                formInputs.forEach(input => {
+                    if (input.value.trim() !== '' && input.type !== 'checkbox') {
+                        filledCount++;
+                    }
                 });
                 
-                animation.onfinish = () => confetti.remove();
+                const progress = (filledCount / formInputs.length) * 100;
+                gsap.to(progressBar, {
+                    duration: 0.5,
+                    width: `${progress}%`
+                });
             }
-        }
-        
-        // Floating shapes animation
-        const shapes = document.querySelectorAll('.shape');
-        shapes.forEach((shape, index) => {
-            shape.style.animationDelay = `${index * 5}s`;
-        });
-        
-        // Smooth scroll for anchor links
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
+            
+            formInputs.forEach(input => {
+                input.addEventListener('input', updateProgress);
+                input.addEventListener('change', updateProgress);
+            });
+            
+            // Map marker interactions
+            const mapMarkers = document.querySelectorAll('.map-marker');
+            mapMarkers.forEach(marker => {
+                marker.addEventListener('mouseenter', function() {
+                    const tooltip = this.querySelector('div:nth-child(2)');
+                    if (tooltip) {
+                        tooltip.style.opacity = '1';
+                    }
+                    
+                    // Animate marker
+                    gsap.to(this, {
+                        duration: 0.3,
+                        scale: 1.2,
+                        ease: "back.out(1.7)"
+                    });
+                });
+                
+                marker.addEventListener('mouseleave', function() {
+                    const tooltip = this.querySelector('div:nth-child(2)');
+                    if (tooltip) {
+                        tooltip.style.opacity = '0';
+                    }
+                    
+                    // Reset marker animation
+                    gsap.to(this, {
+                        duration: 0.3,
+                        scale: 1,
+                        ease: "power2.out"
+                    });
+                });
+                
+                marker.addEventListener('click', function() {
+                    const location = this.getAttribute('data-location');
+                    if (location === 'main-office') {
+                        alert("Emzeeline Headquarters\n123 Construction Ave, Building City\nClick 'Get Directions' for navigation.");
+                    }
+                });
+            });
+            
+            // Get directions button
+            document.getElementById('get-directions').addEventListener('click', function() {
+                // In a real implementation, this would open Google Maps or similar
+                alert("Opening navigation to Emzeeline Headquarters. In a live implementation, this would integrate with Google Maps API.");
+                
+                // Animate button
+                gsap.from(this, {
+                    duration: 0.3,
+                    scale: 0.9,
+                    ease: "back.out(1.7)"
+                });
+            });
+            
+            // Contact form submission
+            const contactForm = document.getElementById('contactForm');
+            const submitBtn = document.getElementById('submit-btn');
+            const submitText = document.getElementById('submit-text');
+            
+            contactForm.addEventListener('submit', function(e) {
                 e.preventDefault();
-                document.querySelector(this.getAttribute('href')).scrollIntoView({
-                    behavior: 'smooth'
+                
+                // Disable submit button and show loading state
+                submitBtn.disabled = true;
+                submitText.textContent = 'Sending...';
+                
+                // Simulate API call delay
+                setTimeout(() => {
+                    // Show success message
+                    const successMessage = document.getElementById('success-message');
+                    successMessage.classList.add('show');
+                    
+                    // Animate success message
+                    gsap.from(successMessage, {
+                        duration: 0.5,
+                        x: 400,
+                        ease: "back.out(1.7)"
+                    });
+                    
+                    // Reset form
+                    contactForm.reset();
+                    updateProgress();
+                    
+                    // Reset submit button
+                    submitBtn.disabled = false;
+                    submitText.textContent = 'Message Sent!';
+                    
+                    // Change button to success state temporarily
+                    submitBtn.classList.remove('bg-primary', 'hover:bg-primary-light');
+                    submitBtn.classList.add('bg-accent');
+                    
+                    setTimeout(() => {
+                        submitText.textContent = 'Send Another Message';
+                        submitBtn.classList.remove('bg-accent');
+                        submitBtn.classList.add('bg-primary', 'hover:bg-primary-light');
+                        
+                        // Hide success message after 5 seconds
+                        setTimeout(() => {
+                            successMessage.classList.remove('show');
+                        }, 3000);
+                    }, 2000);
+                    
+                }, 1500);
+            });
+            
+            // Newsletter form submission
+            const newsletterForm = document.getElementById('newsletter-form');
+            newsletterForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const email = document.getElementById('newsletter-email').value;
+                
+                // Show success feedback
+                const button = this.querySelector('button');
+                const originalText = button.textContent;
+                
+                button.textContent = 'Subscribed!';
+                button.classList.remove('bg-primary', 'hover:bg-primary-light');
+                button.classList.add('bg-accent');
+                
+                setTimeout(() => {
+                    button.textContent = originalText;
+                    button.classList.remove('bg-accent');
+                    button.classList.add('bg-primary', 'hover:bg-primary-light');
+                    newsletterForm.reset();
+                }, 2000);
+            });
+            
+            // FAQ Accordion
+            const faqQuestions = document.querySelectorAll('.faq-question');
+            faqQuestions.forEach(question => {
+                question.addEventListener('click', function() {
+                    const answer = this.nextElementSibling;
+                    const icon = this.querySelector('i');
+                    
+                    if (answer.classList.contains('hidden')) {
+                        // Close all other FAQs
+                        document.querySelectorAll('.faq-answer').forEach(ans => {
+                            ans.classList.add('hidden');
+                        });
+                        document.querySelectorAll('.faq-question i').forEach(ic => {
+                            ic.style.transform = 'rotate(0deg)';
+                        });
+                        
+                        // Open this FAQ
+                        answer.classList.remove('hidden');
+                        icon.style.transform = 'rotate(180deg)';
+                        
+                        // Animate answer
+                        gsap.from(answer, {
+                            duration: 0.5,
+                            height: 0,
+                            opacity: 0,
+                            ease: "power2.out"
+                        });
+                    } else {
+                        answer.classList.add('hidden');
+                        icon.style.transform = 'rotate(0deg)';
+                    }
+                });
+            });
+            
+            // Animate contact cards on scroll
+            gsap.utils.toArray('.contact-card').forEach((card, i) => {
+                gsap.from(card, {
+                    scrollTrigger: {
+                        trigger: card,
+                        start: "top 80%",
+                        toggleActions: "play none none none"
+                    },
+                    y: 50,
+                    opacity: 0,
+                    duration: 0.8,
+                    delay: i * 0.1,
+                    ease: "power2.out"
+                });
+            });
+            
+            // Animate info cards
+            gsap.utils.toArray('.info-card').forEach((card, i) => {
+                gsap.from(card, {
+                    scrollTrigger: {
+                        trigger: card,
+                        start: "top 80%",
+                        toggleActions: "play none none none"
+                    },
+                    y: 30,
+                    opacity: 0,
+                    duration: 0.6,
+                    delay: i * 0.2,
+                    ease: "power2.out"
+                });
+            });
+            
+            // Floating animation for decorative elements
+            gsap.to('.floating', {
+                y: 10,
+                duration: 2,
+                repeat: -1,
+                yoyo: true,
+                ease: "sine.inOut"
+            });
+            
+            // Social link hover animations
+            document.querySelectorAll('.social-link').forEach(link => {
+                link.addEventListener('mouseenter', function() {
+                    gsap.to(this, {
+                        duration: 0.3,
+                        scale: 1.1,
+                        ease: "back.out(1.7)"
+                    });
+                });
+                
+                link.addEventListener('mouseleave', function() {
+                    gsap.to(this, {
+                        duration: 0.3,
+                        scale: 1,
+                        ease: "power2.out"
+                    });
                 });
             });
         });
