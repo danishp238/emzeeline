@@ -18,6 +18,7 @@ const header =
                     <a href="team.html" class="nav-link text-white hover:text-blue-300 font-medium transition-colors duration-300">Meet the Team</a>
                     <a href="projects.html" class="nav-link text-white hover:text-blue-300 font-medium transition-colors duration-300">Projects</a>
                     <a href="contact.html" class="nav-link text-white hover:text-blue-300 font-medium transition-colors duration-300">Contact</a>
+                    <a href="articles.html" class="nav-link text-white hover:text-blue-300 font-medium transition-colors duration-300">Blog</a>
                     <a href="get-quote.html" class="bg-gradient-to-r from-blue-900 to-blue-700 text-white px-6 py-2 rounded-full font-medium hover:shadow-lg transition">Get Quote</a>
                 </div>
                 

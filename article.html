@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="articleTitle">Article | Emzeeline Contractors</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.4/gsap.min.js"></script>
+    <style>
+        .gradient-text {
+            background: linear-gradient(90deg, #0E4A8B, #FFA41B);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .article-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .article-content h2 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #0E4A8B;
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+        }
+        
+        .article-content h3 {
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: #0E4A8B;
+            margin-top: 1.5rem;
+            margin-bottom: 0.75rem;
+        }
+        
+        .article-content p {
+            color: #4B5563;
+            line-height: 1.8;
+            margin-bottom: 1rem;
+        }
+        
+        .article-content ul, .article-content ol {
+            color: #4B5563;
+            padding-left: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .article-content li {
+            margin-bottom: 0.5rem;
+            line-height: 1.6;
+        }
+        
+        .article-content blockquote {
+            border-left: 4px solid #0E4A8B;
+            padding: 1rem 2rem;
+            margin: 1.5rem 0;
+            background: #f8fafc;
+            border-radius: 0 10px 10px 0;
+            font-style: italic;
+            color: #1f2937;
+        }
+        
+        .article-content img {
+            border-radius: 12px;
+            margin: 1.5rem 0;
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 bg-white/95 backdrop-blur-md shadow-lg">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center">
+                    <div class="w-16 h-16 rounded-full overflow-hidden border-2 border-blue-900/20 shadow-md">
+                        <img src="images/logo.png" alt="emzeeline logo" class="w-full h-full object-cover">
+                    </div>
+                    <a href="index.html" class="ml-3 text-2xl font-bold text-gray-900">Emzeeline<span class="text-orange-500">Contractors</span></a>
+                </div>
+                
+                <div class="hidden lg:flex items-center space-x-8">
+                    <a href="index.html" class="text-gray-700 hover:text-blue-900 font-medium transition">Home</a>
+                    <a href="about-us.html" class="text-gray-700 hover:text-blue-900 font-medium transition">About</a>
+                    <a href="articles.html" class="text-blue-900 font-bold">Knowledge Base</a>
+                    <a href="quote.html" class="text-gray-700 hover:text-blue-900 font-medium transition">Get Quote</a>
+                    <a href="#" class="bg-gradient-to-r from-blue-900 to-blue-700 text-white px-6 py-2 rounded-full font-medium hover:shadow-lg transition">Contact</a>
+                </div>
+                
+                <button id="mobile-menu-btn" class="lg:hidden text-gray-700">
+                    <i class="fas fa-bars text-2xl"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Article Content -->
+    <section class="pt-32 pb-16 bg-white min-h-screen">
+        <div class="container mx-auto px-6">
+            <!-- Back button -->
+            <a href="articles.html" class="inline-flex items-center text-blue-900 font-medium hover:text-blue-700 transition mb-8">
+                <i class="fas fa-arrow-left mr-2"></i> Back to Articles
+            </a>
+            
+            <!-- Article will be rendered here -->
+            <div id="articleContainer" class="article-content">
+                <!-- Loading state -->
+                <div class="text-center py-12">
+                    <i class="fas fa-spinner fa-spin text-4xl text-blue-900"></i>
+                    <p class="text-gray-600 mt-4">Loading article...</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 rounded-full overflow-hidden border-2 border-blue-900/20">
+                            <img src="images/logo.png" alt="logo" class="w-full h-full object-cover">
+                        </div>
+                        <a href="index.html" class="ml-3 text-2xl font-bold text-white">Emzeeline<span class="text-orange-500">Contractors</span></a>
+                    </div>
+                    <p class="text-gray-400">Building excellence with knowledge and expertise.</p>
+                </div>
+                <div>
+                    <h4 class="text-xl font-bold mb-6">Quick Links</h4>
+                    <ul class="space-y-3 text-gray-400">
+                        <li><a href="index.html" class="hover:text-white transition">Home</a></li>
+                        <li><a href="about-us.html" class="hover:text-white transition">About</a></li>
+                        <li><a href="articles.html" class="hover:text-white transition">Knowledge Base</a></li>
+                        <li><a href="quote.html" class="hover:text-white transition">Get Quote</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-xl font-bold mb-6">Categories</h4>
+                    <ul class="space-y-3 text-gray-400">
+                        <li><a href="#" class="hover:text-white transition">Construction</a></li>
+                        <li><a href="#" class="hover:text-white transition">Property Management</a></li>
+                        <li><a href="#" class="hover:text-white transition">Tenants</a></li>
+                        <li><a href="#" class="hover:text-white transition">Maintenance</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-xl font-bold mb-6">Contact</h4>
+                    <ul class="space-y-3 text-gray-400">
+                        <li><i class="fas fa-envelope mr-2 text-orange-500"></i> info@emzeeline.com</li>
+                        <li><i class="fas fa-phone mr-2 text-orange-500"></i> (555) 123-4567</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 mt-10 pt-8 text-center text-gray-500">
+                <p>&copy; 2025 Emzeeline Contractors. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Same article data as articles.html -->
+    <script>
+        // ============================================
+        // ARTICLE DATA (Same as articles.html)
+        // ============================================
+        const articlesData = [
+            {
+                id: 1,
+                title: "10 Essential Tips for Successful Construction Project Management",
+                slug: "essential-tips-construction-project-management",
+                excerpt: "Discover the key strategies and best practices for managing construction projects efficiently from start to finish.",
+                category: "construction",
+                image: "https://images.unsplash.com/photo-1503387769-00a112127ca0?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+                author: "Sarah Chen",
+                date: "January 15, 2025",
+                readTime: "8 min read",
+                content: `
+                    <h2>Introduction</h2>
+                    <p>Construction project management requires a unique blend of technical knowledge, leadership skills, and strategic planning. Whether you're managing a small renovation or a large commercial development, these essential tips will help you deliver projects on time, within budget, and to the highest quality standards.</p>
+                    
+                    <h2>1. Clear Communication</h2>
+                    <p>Establish clear communication channels between all stakeholders—clients, architects, subcontractors, and your team. Regular meetings, progress reports, and transparent documentation ensure everyone stays aligned with project goals and timelines.</p>
+                    
+                    <h2>2. Detailed Planning</h2>
+                    <p>Create comprehensive project plans with realistic timelines and milestones. Use project management software to track progress, allocate resources, and identify potential bottlenecks before they become problems. A well-defined plan serves as the roadmap for project success.</p>
+                    
+                    <h2>3. Risk Management</h2>
+                    <p>Identify potential risks early and develop mitigation strategies. This includes weather delays, supply chain disruptions, and labor shortages. Having contingency plans in place ensures you can respond quickly and keep projects moving forward.</p>
+                    
+                    <h2>4. Quality Control</h2>
+                    <p>Implement rigorous quality control processes at every stage of construction. Regular inspections, material testing, and adherence to building codes and standards ensure the final product meets or exceeds client expectations.</p>
+                    
+                    <h2>5. Resource Management</h2>
+                    <p>Optimize resource allocation by matching skilled workers to appropriate tasks, scheduling equipment efficiently, and managing material supplies to minimize waste and downtime.</p>
+                    
+                    <h2>6. Stakeholder Engagement</h2>
+                    <p>Keep stakeholders informed and involved throughout the project lifecycle. Regular updates, site visits, and open communication build trust and ensure that the final result aligns with the client's vision.</p>
+                    
+                    <h2>7. Financial Management</h2>
+                    <p>Maintain strict budget control with regular financial reviews and forecasting. Track expenses against budgets, manage change orders carefully, and ensure accurate invoicing and payment processing.</p>
+                    
+                    <h2>8. Safety First</h2>
+                    <p>Prioritize safety with comprehensive training, regular site inspections, and strict adherence to safety protocols. A safe worksite is productive and protects your most valuable asset—your team.</p>
+                    
+                    <h2>9. Technology Integration</h2>
+                    <p>Leverage construction technology like BIM (Building Information Modeling), drones for site surveying, and project management software to improve efficiency, accuracy, and collaboration.</p>
+                    
+                    <h2>10. Continuous Learning</h2>
+                    <p>Encourage continuous learning and improvement within your team. Post-project reviews and lessons learned sessions help identify what worked well and what can be improved for future projects.</p>
+                    
+                    <h2>Conclusion</h2>
+                    <p>Successful construction project management requires a holistic approach that balances technical expertise with strong leadership and communication skills. By implementing these ten essential tips, you'll be well-positioned to deliver exceptional results on every project.</p>
+                `
+            },
+            {
+                id: 2,
+                title: "The Ultimate Guide to Property Management for New Landlords",
+                slug: "ultimate-guide-property-management-new-landlords",
+                excerpt: "Everything you need to know about managing rental properties, from tenant screening to maintenance.",
+                category: "property",
+                image: "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+                author: "Michael Rodriguez",
+                date: "January 10, 2025",
+                readTime: "12 min read",
+                content: `
+                    <h2>Getting Started in Property Management</h2>
+                    <p>Becoming a landlord can be a rewarding investment opportunity, but it requires careful planning and management. This guide will walk you through everything you need to know to succeed as a property manager.</p>
+                    
+                    <h2>Finding the Right Property</h2>
+                    <p>Before you can manage a property, you need to find the right one. Consider location, property condition, and potential rental income. A good property manager performs thorough inspections and research before making a purchase.</p>
+                    
+                    <h2>Tenant Screening and Selection</h2>
+                    <p>One of the most critical aspects of property management is finding reliable tenants. Implement a thorough screening process that includes background checks, credit checks, employment verification, and previous landlord references.</p>
+                    
+                    <h2>Creating a Strong Lease Agreement</h2>
+                    <p>A well-drafted lease agreement is essential for protecting your interests and ensuring a smooth landlord-tenant relationship. Include clear terms regarding rent payments, maintenance responsibilities, and property rules.</p>
+                    
+                    <h2>Setting the Right Rent Price</h2>
+                    <p>Research the local rental market to set competitive rent prices. Consider factors like property size, location, amenities, and current market trends to maximize your rental income while maintaining high occupancy rates.</p>
+                    
+                    <h2>Managing Maintenance and Repairs</h2>
+                    <p>Regular maintenance is crucial for protecting your property's value and keeping tenants happy. Establish relationships with reliable contractors and implement a system for receiving and addressing tenant repair requests promptly.</p>
+                    
+                    <h2>Handling Tenant Issues</h2>
+                    <p>Effective communication is key to resolving tenant issues. Establish clear policies for rent collection, noise complaints, and lease violations, and always follow proper legal procedures when addressing problems.</p>
+                    
+                    <h2>Financial Management</h2>
+                    <p>Keep detailed records of all income and expenses. Set aside a portion of your rental income for property taxes, insurance, maintenance, and other operational costs. Consider working with an accountant to optimize your tax strategy.</p>
+                    
+                    <h2>Insurance Coverage</h2>
+                    <p>Ensure you have appropriate insurance coverage for your rental properties. Landlord insurance offers protection against property damage, liability claims, and potential loss of rental income.</p>
+                    
+                    <h2>Long-Term Investment Strategy</h2>
+                    <p>Treat property management as a long-term investment. Consider strategies for property improvement, market diversification, and portfolio growth to maximize your returns over time.</p>
+                `
+            },
+            {
+                id: 3,
+                title: "Understanding Tenant Rights: A Comprehensive Overview",
+                slug: "understanding-tenant-rights-comprehensive-overview",
+                excerpt: "Know your rights as a tenant and understand landlord responsibilities for a smooth rental experience.",
+                category: "tenants",
+                image: "https://images.unsplash.com/photo-1580587771525-78b9dba3b914?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+                author: "Jessica Parker",
+                date: "January 5, 2025",
+                readTime: "10 min read",
+                content: `
+                    <h2>Understanding Your Rights as a Tenant</h2>
+                    <p>Knowing your rights is essential for a successful and stress-free rental experience. This guide provides a comprehensive overview of tenant rights and responsibilities in the United States.</p>
+                    
+                    <h2>Fair Housing Rights</h2>
+                    <p>Tenants are protected against discrimination under the Fair Housing Act, which prohibits discrimination based on race, color, national origin, religion, sex, familial status, or disability. Landlords must treat all prospective tenants equally and cannot reject applications based on these protected characteristics.</p>
+                    
+                    <h2>Privacy Rights</h2>
+                    <p>Tenants have the right to privacy in their rental unit. Landlords must provide reasonable notice (typically 24-48 hours) before entering the property, except in emergencies. Understand your state's specific requirements for entry and notice periods.</p>
+                    
+                    <h2>Right to a Safe and Livable Home</h2>
+                    <p>Rental properties must meet basic health and safety standards, known as "habitability" requirements. This includes maintaining safe structural elements, functioning utilities (heat, water, electricity), and addressing pest issues and safety hazards promptly.</p>
+                    
+                    <h2>Security Deposit Rights</h2>
+                    <p>Landlords have the right to collect security deposits but must follow specific rules regarding the amount collected, storage, and return. Your deposit should be returned within the timeframe specified by your state law (typically 14-30 days) after move-out, with only justified deductions.</p>
+                    
+                    <h2>Repair and Maintenance Rights</h2>
+                    <p>When repairs are needed, tenants have the right to request repairs in writing and to withhold rent or "repair and deduct" if issues are not addressed in a timely manner, provided state law allows for such actions.</p>
+                    
+                    <h2>Lease Agreement Rights</h2>
+                    <p>Review your lease agreement carefully before signing. You have the right to understand all terms and conditions, including rent amount, lease duration, and any restrictions or additional fees.</p>
+                    
+                    <h2>Eviction Rights</h2>
+                    <p>Landlords cannot evict tenants without proper legal procedures. This includes providing proper notice and obtaining a court order. Self-help evictions (changing locks, removing belongings) are illegal.</p>
+                    
+                    <h2>Resources for Tenants</h2>
+                    <p>If you experience legal issues with your landlord, seek resources such as tenant advocacy groups, legal aid organizations, or your state's consumer protection office for guidance and support.</p>
+                `
+            },
+            {
+                id: 4,
+                title: "Essential Home Maintenance Checklist for Every Season",
+                slug: "essential-home-maintenance-checklist-every-season",
+                excerpt: "Keep your home in top condition with this comprehensive seasonal maintenance guide.",
+                category: "maintenance",
+                image: "https://images.unsplash.com/photo-1581094794329-c8112a89af12?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+                author: "James Wilson",
+                date: "December 20, 2024",
+                readTime: "6 min read",
+                content: `
+                    <h2>Introduction</h2>
+                    <p>Regular home maintenance is essential for preserving your property's value, preventing costly repairs, and ensuring a safe and comfortable living environment. This seasonal checklist will help you stay on top of essential maintenance tasks throughout the year.</p>
+                    
+                    <h2>Spring Maintenance (March-May)</h2>
+                    <p>As the weather warms, inspect your home for winter damage and prepare for the warmer months. Key tasks include cleaning gutters and downspouts, inspecting the roof for damage, checking exterior paint and siding, and servicing your air conditioning system.</p>
+                    
+                    <h2>Summer Maintenance (June-August)</h2>
+                    <p>With warmer weather, focus on exterior maintenance and outdoor spaces. Tasks include power washing decks and patios, checking for pest infestations, inspecting windows and doors for drafts, and maintaining your lawn and landscaping.</p>
+                    
+                    <h2>Fall Maintenance (September-November)</h2>
+                    <p>Prepare your home for winter by completing essential maintenance tasks. Clean gutters again, inspect and clean the heating system, check weather stripping, and prepare outdoor plumbing and irrigation systems for winter.</p>
+                    
+                    <h2>Winter Maintenance (December-February)</h2>
+                    <p>Protect your home from winter weather with proper maintenance. Monitor for ice dams, keep gutters clear, check for drafts, and prepare your home for potential winter storms.</p>
+                    
+                    <h2>Year-Round Tasks</h2>
+                    <p>Some maintenance tasks should be performed throughout the year. These include checking smoke and carbon monoxide detectors, changing air filters, inspecting for water leaks, and testing safety systems.</p>
+                    
+                    <h2>Recommended Checklist</h2>
+                    <ul>
+                        <li>Inspect and clean gutters (spring and fall)</li>
+                        <li>Check roof condition (annual)</li>
+                        <li>Service HVAC system (spring and fall)</li>
+                        <li>Inspect plumbing and water systems (annual)</li>
+                        <li>Check for pest issues (seasonal)</li>
+                        <li>Test safety systems (monthly)</li>
+                    </ul>
+                    
+                    <h2>When to Call a Professional</h2>
+                    <p>While many maintenance tasks can be handled by homeowners, some issues require professional expertise. Consider hiring a contractor for work involving electrical systems, major plumbing repairs, roofing, and structural assessments.</p>
+                `
+            },
+            {
+                id: 5,
+                title: "Sustainable Building Practices: The Future of Construction",
+                slug: "sustainable-building-practices-future-construction",
+                excerpt: "Explore the latest sustainable construction techniques and green building materials.",
+                category: "sustainability",
+                image: "https://images.unsplash.com/photo-1541888946425-d81bb19240f5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+                author: "David Williams",
+                date: "December 15, 2024",
+                readTime: "9 min read",
+                content: `
+                    <h2>The Green Building Revolution</h2>
+                    <p>Sustainable construction is no longer just a trend—it's the future of the building industry. As environmental concerns grow and regulations tighten, eco-friendly building practices are becoming essential for staying competitive and responsible.</p>
+                    
+                    <h2>Green Building Materials</h2>
+                    <p>Modern sustainable construction uses materials that are renewable, recycled, and energy-efficient. This includes bamboo flooring, recycled steel, reclaimed wood, and innovative products like hempcrete and mycelium insulation.</p>
+                    
+                    <h2>Energy Efficiency</h2>
+                    <p>Buildings account for a significant portion of global energy consumption. Sustainable construction prioritizes energy efficiency through improved insulation, high-performance windows, LED lighting, and smart building management systems.</p>
+                    
+                    <h2>Water Conservation</h2>
+                    <p>Sustainable buildings incorporate water-saving features like rainwater harvesting, greywater recycling, and low-flow fixtures to reduce water consumption and minimize environmental impact.</p>
+                    
+                    <h2>Waste Reduction</h2>
+                    <p>Construction projects often generate significant waste. Sustainable practices emphasize waste reduction, recycling of construction materials, and responsible disposal to minimize the environmental impact of building projects.</p>
+                    
+                    <h2>Biodiversity and Site Impact</h2>
+                    <p>Responsible construction considers the surrounding environment and natural habitats, implementing strategies to protect local ecosystems and enhance biodiversity on project sites.</p>
+                    
+                    <h2>LEED Certification</h2>
+                    <p>LEED (Leadership in Energy and Environmental Design) certification provides an internationally recognized framework for sustainable building. Projects earning LEED certification demonstrate a commitment to environmental responsibility and sustainability.</p>
+                    
+                    <h2>Economic Benefits of Sustainability</h2>
+                    <p>While sustainable construction may require higher upfront investment, long-term benefits include reduced operating costs, higher property values, and improved tenant and employee satisfaction.</p>
+                `
+            },
+            {
+                id: 6,
+                title: "How to Choose the Right Contractor for Your Renovation",
+                slug: "how-to-choose-right-contractor-renovation",
+                excerpt: "Expert tips for finding and selecting the best contractor for your home renovation project.",
+                category: "construction",
+                image: "https://images.unsplash.com/photo-1504307651254-35680f356dfd?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+                author: "Sarah Chen",
+                date: "December 10, 2024",
+                readTime: "7 min read",
+                content: `
+                    <h2>Finding the Right Contractor</h2>
+                    <p>Choosing the right contractor is one of the most important decisions you'll make for your renovation project. A qualified contractor can bring your vision to life, while the wrong choice can lead to delays, cost overruns, and subpar work quality.</p>
+                    
+                    <h2>Start with Research</h2>
+                    <p>Begin your search by researching local contractors through online directories, reviews, and recommendations from friends and family. Pay attention to reviews highlighting communication, quality of work, and reliability.</p>
+                    
+                    <h2>Verify Credentials</h2>
+                    <p>Once you've identified potential candidates, verify their licenses, insurance coverage, and professional certifications. Legitimate contractors should be willing to provide documentation of their credentials and proof of liability and workers' compensation insurance.</p>
+                    
+                    <h2>Review Past Work</h2>
+                    <p>Request portfolios or references from previous clients and visit completed projects to assess work quality. Look for attention to detail, quality materials, and long-term durability in their work.</p>
+                    
+                    <h2>Get Multiple Estimates</h2>
+                    <p>Obtain quotes from at least three contractors for your project. Compare the scope of work, materials, timeline, and pricing to make an informed decision based on value rather than just the lowest price.</p>
+                    
+                    <h2>Ask the Right Questions</h2>
+                    <p>During interviews, ask questions about project management, communication processes, subcontractor oversight, and how they handle unexpected challenges or changes during the project.</p>
+                    
+                    <h2>Check References</h2>
+                    <p>Speaking with previous clients offers invaluable insight into a contractor's reliability, work quality, and communication. Ask about the contractor's reliability, work quality, and communication.</p>
+                    
+                    <h2>Understand Contracts</h2>
+                    <p>Ensure you have a written contract that includes a detailed scope of work, timeline, payment schedule, and warranties on workmanship. Review the document thoroughly before signing.</p>
+                `
+            },
+            {
+                id: 7,
+                title: "Maximizing Rental Income: Strategies for Property Owners",
+                slug: "maximizing-rental-income-strategies-property-owners",
+                excerpt: "Proven strategies to increase your rental property income and maximize returns.",
+                category: "property",
+                image: "https://images.unsplash.com/photo-1560518883-ce09059eeffa?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+                author: "Robert Johnson",
+                date: "December 5, 2024",
+                readTime: "8 min read",
+                content: `
+                    <h2>Optimizing Your Rental Income</h2>
+                    <p>Maximizing rental income requires a strategic approach that balances occupancy rates, rental rates, and property expenses. This guide shares proven strategies for property owners to increase returns on their rental investments.</p>
+                    
+                    <h2>Market Research</h2>
+                    <p>Stay informed about the rental market and adjust your rental rates accordingly to maximize income without overpricing your property.</p>
+                    
+                    <h2>Property Improvements</h2>
+                    <p>Investing in property improvements can justify higher rental rates and attract high-quality tenants. Consider upgrades like energy-efficient appliances, updated fixtures, and modern amenities that improve property value.</p>
+                    
+                    <h2>Effective Marketing</h2>
+                    <p>Create professional property listings with high-quality photos, detailed descriptions, and highlight key features. Consider listing on multiple platforms to reach a wider audience of potential tenants.</p>
+                    
+                    <h2>Reduce Vacancy</h2>
+                    <p>Minimize vacancy periods by retaining quality tenants through excellent service, competitive pricing, and regular property maintenance.</p>
+                    
+                    <h2>Additional Revenue Streams</h2>
+                    <p>Consider offering additional services that generate revenue, such as laundry facilities, parking, storage options, and pet-friendly accommodations with extra fees.</p>
+                    
+                    <h2>Financial Planning</h2>
+                    <p>Work with an accountant or financial advisor to optimize your tax strategy and maximize the profitability of your rental properties.</p>
+                `
+            },
+            {
+                id: 8,
+                title: "Winter Home Maintenance: Protecting Your Property",
+                slug: "winter-home-maintenance-protecting-property",
+                excerpt: "Essential winter maintenance tips to protect your home from cold weather damage.",
+                category: "maintenance",
+                image: "https://images.unsplash.com/photo-1516617442634-75371039cb3a?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+                author: "Amanda Lee",
+                date: "December 1, 2024",
+                readTime: "5 min read",
+                content: `
+                    <h2>Preparing Your Home for Winter</h2>
+                    <p>Winter weather can cause significant damage to homes if not properly prepared. This guide covers essential winter maintenance tasks to protect your property from cold weather, snow, and ice.</p>
+                    
+                    <h2>Insulation and Weatherization</h2>
+                    <p>Proper insulation and weatherization help maintain comfortable indoor temperatures while reducing energy costs. Check and seal gaps around windows and doors to prevent heat loss.</p>
+                    
+                    <h2>Heating Systems</h2>
+                    <p>Service your heating system before cold weather arrives. Have your furnace cleaned and inspected by a professional to ensure safe operation and optimal performance.</p>
+                    
+                    <h2>Plumbing Protection</h2>
+                    <p>Protect plumbing systems from freezing temperatures by insulating exposed pipes and allowing faucets to drip during extreme cold to prevent freezing and bursting.</p>
+                    
+                    <h2>Roof and Gutters</h2>
+                    <p>Inspect your roof for loose or damaged shingles and clean gutters to prevent ice dam formation, which can cause water damage and structural issues.</p>
+                    
+                    <h2>Exterior Preparation</h2>
+                    <p>Winterize your exterior by draining and shutting off outdoor faucets, protecting your garden, and clearing walkways and driveways to prevent slips and falls.</p>
+                    
+                    <h2>Emergency Preparedness</h2>
+                    <p>Prepare for winter emergencies by having supplies such as flashlights, batteries, non-perishable food, and warm blankets available.</p>
+                `
+            }
+        ];
+
+        // ============================================
+        // PAGE LOGIC
+        // ============================================
+        
+        function getArticleBySlug(slug) {
+            return articlesData.find(a => a.slug === slug);
+        }
+
+        function renderArticle() {
+            const params = new URLSearchParams(window.location.search);
+            const slug = params.get('slug');
+            const container = document.getElementById('articleContainer');
+            
+            if (!slug) {
+                container.innerHTML = `
+                    <div class="text-center py-12">
+                        <i class="fas fa-exclamation-circle text-6xl text-gray-300 mb-4"></i>
+                        <h2 class="text-2xl font-bold text-gray-700">No article specified</h2>
+                        <p class="text-gray-500">Please select an article from the Knowledge Base</p>
+                        <a href="articles.html" class="inline-block mt-4 bg-blue-900 text-white px-6 py-3 rounded-full font-bold hover:bg-blue-700 transition">
+                            Browse Articles <i class="fas fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+                `;
+                return;
+            }
+            
+            const article = getArticleBySlug(slug);
+            
+            if (!article) {
+                container.innerHTML = `
+                    <div class="text-center py-12">
+                        <i class="fas fa-search text-6xl text-gray-300 mb-4"></i>
+                        <h2 class="text-2xl font-bold text-gray-700">Article not found</h2>
+                        <p class="text-gray-500">The article you're looking for doesn't exist</p>
+                        <a href="articles.html" class="inline-block mt-4 bg-blue-900 text-white px-6 py-3 rounded-full font-bold hover:bg-blue-700 transition">
+                            Browse Articles <i class="fas fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+                `;
+                return;
+            }
+            
+            // Update page title
+            document.getElementById('articleTitle').textContent = `${article.title} | Emzeeline Contractors`;
+            
+            // Render article
+            container.innerHTML = `
+                <div class="mb-8">
+                    <span class="inline-block bg-blue-900 text-white px-4 py-1 rounded-full text-sm font-semibold mb-4">
+                        ${article.category.charAt(0).toUpperCase() + article.category.slice(1)}
+                    </span>
+                    <h1 class="text-4xl md:text-5xl font-black text-gray-900 mb-4">${article.title}</h1>
+                    <div class="flex flex-wrap items-center gap-4 text-gray-500 mb-6">
+                        <span><i class="far fa-user mr-2"></i> ${article.author}</span>
+                        <span><i class="far fa-calendar mr-2"></i> ${article.date}</span>
+                        <span><i class="far fa-clock mr-2"></i> ${article.readTime}</span>
+                    </div>
+                    <img src="${article.image}" alt="${article.title}" class="rounded-2xl shadow-lg w-full">
+                </div>
+                <div class="prose prose-lg max-w-none">
+                    ${article.content}
+                </div>
+                <div class="border-t border-gray-200 mt-8 pt-8 flex flex-wrap gap-4">
+                    <a href="articles.html" class="inline-flex items-center text-blue-900 font-medium hover:text-blue-700 transition">
+                        <i class="fas fa-arrow-left mr-2"></i> Back to Articles
+                    </a>
+                    <span class="text-gray-300">|</span>
+                    <a href="quote.html" class="inline-flex items-center bg-gradient-to-r from-blue-900 to-blue-700 text-white px-6 py-3 rounded-full font-bold hover:shadow-lg transition">
+                        <i class="fas fa-paper-plane mr-2"></i> Get a Quote
+                    </a>
+                </div>
+            `;
+        }
+
+        // Init on load
+        document.addEventListener('DOMContentLoaded', function() {
+            renderArticle();
+            
+            // Mobile menu toggle
+            document.getElementById('mobile-menu-btn').addEventListener('click', function() {
+                const mobileMenu = document.getElementById('mobile-menu');
+                mobileMenu.classList.toggle('hidden');
+            });
+        });
+    </script>
+</body>
+</html>
