@@ -1,5 +1,5 @@
 const header =
-    `<nav class="fixed w-full z-50 bg-transparent backdrop-blur-md shadow-lg">
+    `<nav id="navbar" class="fixed w-full z-50 bg-transparent text-white backdrop-blur-md transition-all duration-300">
         <div class="container mx-auto px-6 py-4">
             <div class="flex justify-between items-center">
                 <div class="flex items-center">
@@ -9,19 +9,19 @@ const header =
                     </a>
                         
                     </div>
-                    <a href="index.html" class="ml-3 text-2xl font-bold text-gray-900">Emzeeline</a>
+                    <a href="index.html" id="brand-name" class="ml-3 text-2xl font-bold text-white transition-colors duration-300">Emzeeline</a>
                 </div>
                 
                 <div class="hidden lg:flex items-center space-x-8">
-                    <a href="about-us.html" class="text-gray-700 hover:text-blue-900 font-medium transition">About</a>
-                    <a href="mission&vision.html" class="text-gray-700 hover:text-blue-900 font-medium transition">Our Mission</a>
-                    <a href="team.html" class="text-gray-700 hover:text-blue-900 font-medium transition">Meet the Team</a>
-                    <a href="projects.html" class="text-gray-700 hover:text-blue-900 font-medium transition">Projects</a>
-                    <a href="contact.html" class="text-gray-700 hover:text-blue-900 font-medium transition">Contact</a>
-                    <a href="#" class="bg-gradient-to-r from-blue-900 to-blue-700 text-white px-6 py-2 rounded-full font-medium hover:shadow-lg transition">Get Quote</a>
+                    <a href="about-us.html" class="nav-link text-white hover:text-blue-300 font-medium transition-colors duration-300">About</a>
+                    <a href="mission&vision.html" class="nav-link text-white hover:text-blue-300 font-medium transition-colors duration-300">Our Mission</a>
+                    <a href="team.html" class="nav-link text-white hover:text-blue-300 font-medium transition-colors duration-300">Meet the Team</a>
+                    <a href="projects.html" class="nav-link text-white hover:text-blue-300 font-medium transition-colors duration-300">Projects</a>
+                    <a href="contact.html" class="nav-link text-white hover:text-blue-300 font-medium transition-colors duration-300">Contact</a>
+                    <a href="get-quote.html" class="bg-gradient-to-r from-blue-900 to-blue-700 text-white px-6 py-2 rounded-full font-medium hover:shadow-lg transition">Get Quote</a>
                 </div>
                 
-                <button id="mobile-menu-btn" class="lg:hidden text-gray-700">
+                <button id="mobile-menu-btn" class="nav-link lg:hidden text-white">
                     <i class="fas fa-bars text-2xl"></i>
                 </button>
             </div>
@@ -54,7 +54,7 @@ const footer = `
     </div>
 
     <a href="#"
-       class="text-2xl md:text-xl lg:text-2xl font-heading font-bold text-white leading-tight break-words">
+       class="text-2xl md:text-xl lg:text-2xl font-heading font-bold text-blue-900 leading-tight break-words">
         Emzeeline
     </a>
 </div>
@@ -116,5 +116,38 @@ const footer = `
     </div>
 </div>`
 
+// 1. First, inject the HTML elements into your page containers
 document.querySelector('#header').innerHTML = header
 document.querySelector('#footer').innerHTML = footer
+
+// 2. NOW target the elements since they safely exist in the DOM
+const navbar = document.getElementById('navbar');
+const brandName = document.getElementById('brand-name');
+const navLinks = document.querySelectorAll('.nav-link');
+
+// 3. Bind the scroll event listener safely
+window.addEventListener('scroll', () => {
+    if (window.scrollY > 50) {
+        navbar.classList.add('bg-white', 'shadow-lg');
+        navbar.classList.remove('bg-transparent', 'text-white');
+        
+        brandName.classList.add('text-gray-900');
+        brandName.classList.remove('text-white');
+        
+        navLinks.forEach(link => {
+            link.classList.add('text-gray-700', 'hover:text-blue-900');
+            link.classList.remove('text-white', 'hover:text-blue-300');
+        });
+    } else {
+        navbar.classList.add('bg-transparent', 'text-white');
+        navbar.classList.remove('bg-white', 'shadow-lg');
+        
+        brandName.classList.add('text-white');
+        brandName.classList.remove('text-gray-900');
+        
+        navLinks.forEach(link => {
+            link.classList.add('text-white', 'hover:text-blue-300');
+            link.classList.remove('text-gray-700', 'hover:text-blue-900');
+        });
+    }
+});
